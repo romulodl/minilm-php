@@ -3,6 +3,23 @@
     "description": "Pure-PHP implementation of the all-MiniLM-L6-v2 sentence embedding model",
     "type": "library",
     "license": "Apache-2.0",
+    "keywords": [
+        "embeddings",
+        "sentence-embeddings",
+        "minilm",
+        "sentence-transformers",
+        "bert",
+        "transformer",
+        "semantic-search",
+        "similarity",
+        "nlp",
+        "machine-learning"
+    ],
+    "homepage": "https://github.com/vinojcardoza/minilm-php",
+    "support": {
+        "issues": "https://github.com/vinojcardoza/minilm-php/issues",
+        "source": "https://github.com/vinojcardoza/minilm-php"
+    },
     "autoload": {
         "psr-4": {
             "MinilmPhp\\": "src/"
@@ -24,6 +41,10 @@
         "ext-intl": "*",
         "ext-mbstring": "*"
     },
+    "bin": [
+        "bin/minilm-download-model",
+        "bin/minilm-convert-weights"
+    ],
     "scripts": {
         "test": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tests/run.php",
         "download-model": "php tools/download-model.php",

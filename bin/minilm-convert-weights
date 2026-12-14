@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Composer bin entry point: convert the downloaded model into the PHP weight format.
+ *
+ * Usage: vendor/bin/minilm-convert-weights [source-dir] [target-dir]
+ */
+
+require dirname(__DIR__) . '/tools/convert-weights.php';

@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Composer bin entry point: download the original model files.
+ *
+ * Usage: vendor/bin/minilm-download-model [target-dir] [--revision=<git ref>] [--force]
+ */
+
+require dirname(__DIR__) . '/tools/download-model.php';

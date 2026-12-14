@@ -46,7 +46,9 @@ foreach ($args as $arg) {
         $positional[] = $arg;
     }
 }
-$target = rtrim($positional[0] ?? dirname(__DIR__) . '/models/source/all-MiniLM-L6-v2', '/');
+// Relative to the current directory, so a project that installed this package
+// gets the files in its own models/ folder rather than inside vendor/.
+$target = rtrim($positional[0] ?? getcwd() . '/models/source/all-MiniLM-L6-v2', '/');
 
 // Hugging Face answers /resolve/ URLs with redirects (to its CDN for large files).
 $context = stream_context_create([

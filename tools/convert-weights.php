@@ -20,9 +20,13 @@ declare(strict_types=1);
 
 use MinilmPhp\Model\WeightConverter;
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+// Composer's vendor/bin proxy sets $_composer_autoload_path when this package
+// is installed as a dependency; otherwise use this checkout's own autoloader.
+require $GLOBALS['_composer_autoload_path'] ?? dirname(__DIR__) . '/vendor/autoload.php';
 
-$root = dirname(__DIR__);
+// Relative to the current directory, so a project that installed this package
+// gets the files in its own models/ folder rather than inside vendor/.
+$root = getcwd();
 $source = $argv[1] ?? "{$root}/models/source/all-MiniLM-L6-v2";
 $target = $argv[2] ?? "{$root}/models/all-minilm-l6-v2";
 

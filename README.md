@@ -18,7 +18,23 @@ all 25 published reference similarities are reproduced to 4 decimals
 - ~512 MB `memory_limit` (the loaded model uses ~310 MB)
 - Recommended: OPcache JIT, which makes it **5–7× faster**
 
-## Setup
+## Installation
+
+```bash
+composer require vinojcardoza/minilm-php
+vendor/bin/minilm-download-model    # original files from Hugging Face (~91 MB)
+vendor/bin/minilm-convert-weights   # → models/all-minilm-l6-v2/ (PHP weight format)
+```
+
+The model files are not part of the package. Both commands write to
+`models/` under the current directory; pass paths to choose another place:
+
+```bash
+vendor/bin/minilm-download-model storage/minilm-source
+vendor/bin/minilm-convert-weights storage/minilm-source storage/minilm
+```
+
+## Working on this repository
 
 ```bash
 composer install
