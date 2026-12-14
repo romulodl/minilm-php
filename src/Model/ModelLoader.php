@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MinilmPhp\Model;
 
 use InvalidArgumentException;
+use MinilmPhp\Tensor\Matrix;
 use RuntimeException;
 
 /**
@@ -175,6 +176,61 @@ final class ModelLoader
         $entry = $this->entry($name);
 
         return $this->decode($entry['offset'], $entry['length']);
+    }
+
+    /**
+     * Decode a 2-D tensor as a Matrix, e.g. a Linear weight [out_features, in_features].
+     *
+     * @param string $name 2-D tensor name, e.g. "encoder.layer.0.intermediate.dense.weight".
+     *
+     * @return Matrix The tensor, one Matrix row per tensor row.
+     *
+     * @throws InvalidArgumentException If the tensor is missing or not 2-D.
+     * @throws RuntimeException         On I/O errors.
+     */
+    public function matrix(string $name): Matrix
+    {
+        $shape = $this->shape($name);
+        if (count($shape) !== 2) {
+            throw new InvalidArgumentException("{$name} is not a 2-D tensor");
+        }
+
+        return Matrix::fromFlat($this->floats($name), $shape[0], $shape[1]);
+    }
+
+    /**
+     * Decode a 1-D tensor, e.g. a bias or LayerNorm parameter.
+     *
+     * @param string $name 1-D tensor name, e.g. "encoder.layer.0.output.dense.bias".
+     *
+     * @return list<float> The values.
+     *
+     * @throws InvalidArgumentException If the tensor is missing or not 1-D.
+     * @throws RuntimeException         On I/O errors.
+     */
+    public function vector(string $name): array
+    {
+        if (count($this->shape($name)) !== 1) {
+            throw new InvalidArgumentException("{$name} is not a 1-D tensor");
+        }
+
+        return $this->floats($name);
+    }
+
+    /**
+     * Selected rows of a 2-D tensor as a Matrix: an embedding lookup.
+     *
+     * @param string    $name 2-D tensor name, e.g. "embeddings.word_embeddings.weight".
+     * @param list<int> $ids  Row indices (token ids, positions, ...).
+     *
+     * @return Matrix Shape [count($ids), columns], rows in the order given.
+     *
+     * @throws InvalidArgumentException If the tensor is missing, not 2-D, or an id is out of range.
+     * @throws RuntimeException         On I/O errors.
+     */
+    public function rowsMatrix(string $name, array $ids): Matrix
+    {
+        return new Matrix($this->rows($name, $ids), count($ids), $this->shape($name)[1]);
     }
 
     /**
