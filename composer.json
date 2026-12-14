@@ -20,11 +20,14 @@
         }
     ],
     "require": {
-        "php": ">=8.2"
+        "php": ">=8.2",
+        "ext-intl": "*",
+        "ext-mbstring": "*"
     },
     "scripts": {
         "test": "php tests/run.php",
         "download-model": "php tools/download-model.php",
-        "convert-weights": "php tools/convert-weights.php"
+        "convert-weights": "php tools/convert-weights.php",
+        "tokenizer-fixtures": "python3 tools/generate-tokenizer-fixtures.py"
     }
 }

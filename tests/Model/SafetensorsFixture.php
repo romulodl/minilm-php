@@ -10,8 +10,11 @@ namespace MinilmPhp\Tests\Model;
 final class SafetensorsFixture
 {
     /**
-     * @param array<string, array{dtype: string, shape: list<int>, data: string}> $tensors raw byte data
-     * @param array<string, string> $metadata
+     * Write a safetensors file with the given tensors, in the given order.
+     *
+     * @param string $path File to create (overwritten if it exists).
+     * @param array<string, array{dtype: string, shape: list<int>, data: string}> $tensors Name => dtype, shape and raw little-endian bytes.
+     * @param array<string, string> $metadata Optional "__metadata__" entries.
      */
     public static function write(string $path, array $tensors, array $metadata = []): void
     {
@@ -37,7 +40,11 @@ final class SafetensorsFixture
     }
 
     /**
-     * @param list<float> $values
+     * Encode floats as little-endian F32 bytes.
+     *
+     * @param list<float> $values Values to encode as little-endian F32.
+     *
+     * @return string Raw bytes, 4 per value.
      */
     public static function f32(array $values): string
     {
@@ -47,7 +54,9 @@ final class SafetensorsFixture
     /**
      * Encode floats as F16 (only exactly representable values are supported in tests).
      *
-     * @param list<float> $values
+     * @param list<float> $values Values exactly representable in F16 (e.g. multiples of 1/8 in [-4, 4)).
+     *
+     * @return string Raw bytes, 2 per value.
      */
     public static function f16(array $values): string
     {
@@ -70,7 +79,9 @@ final class SafetensorsFixture
     /**
      * BF16: the upper 16 bits of the F32 encoding.
      *
-     * @param list<float> $values
+     * @param list<float> $values Values to encode; the low 16 bits of each F32 are dropped.
+     *
+     * @return string Raw bytes, 2 per value.
      */
     public static function bf16(array $values): string
     {
@@ -83,7 +94,11 @@ final class SafetensorsFixture
     }
 
     /**
-     * @param list<int> $values
+     * Encode integers as little-endian I64 bytes.
+     *
+     * @param list<int> $values Values to encode as little-endian signed 64-bit integers.
+     *
+     * @return string Raw bytes, 8 per value.
      */
     public static function i64(array $values): string
     {

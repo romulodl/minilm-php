@@ -51,6 +51,8 @@ final readonly class ModelConfig
      *
      * @param array<string, mixed> $config      Decoded config.json.
      * @param array<string, mixed> $sentenceCfg Decoded sentence_bert_config.json (optional).
+     *
+     * @return self Configuration with defaults filled in.
      */
     public static function fromArray(array $config, array $sentenceCfg = []): self
     {
@@ -75,6 +77,10 @@ final readonly class ModelConfig
     /**
      * Load config.json (required) and sentence_bert_config.json (optional) from a directory.
      *
+     * @param string $dir Model directory, without trailing slash.
+     *
+     * @return self Configuration read from the directory.
+     *
      * @throws InvalidArgumentException If config.json is missing or not a JSON object.
      * @throws \JsonException           If a file contains invalid JSON.
      */
@@ -90,6 +96,8 @@ final readonly class ModelConfig
 
     /**
      * Width of each attention head (384 / 12 = 32 for MiniLM).
+     *
+     * @return int Number of dimensions per attention head.
      */
     public function headSize(): int
     {
@@ -104,7 +112,7 @@ final readonly class ModelConfig
      * computes y = x · Wᵀ + b. The pooler is not listed: sentence-transformers
      * uses mean pooling, not BERT's [CLS] pooler.
      *
-     * @return array<string, list<int>>
+     * @return array<string, list<int>> Tensor name => shape, in forward-pass order.
      */
     public function expectedTensors(): array
     {
@@ -151,7 +159,9 @@ final readonly class ModelConfig
     /**
      * Read and decode a JSON object file.
      *
-     * @return array<string, mixed>
+     * @param string $path Path to the JSON file.
+     *
+     * @return array<string, mixed> Decoded JSON object.
      *
      * @throws InvalidArgumentException If the file is missing or not a JSON object.
      * @throws \JsonException           On invalid JSON.

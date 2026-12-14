@@ -26,7 +26,7 @@ final class FloatCodec
      * @param DType  $dtype Element type of $bytes; must be a float type.
      * @param string $bytes Raw little-endian data; length must be a multiple of the element size.
      *
-     * @return list<float>
+     * @return list<float> Decoded values, zero-indexed.
      *
      * @throws InvalidArgumentException For integer or boolean dtypes.
      */
@@ -55,6 +55,8 @@ final class FloatCodec
      * @param DType  $dtype Element type of $bytes; must be a float type.
      * @param string $bytes Raw little-endian data.
      *
+     * @return string Little-endian F32 bytes, 4 per value.
+     *
      * @throws InvalidArgumentException For integer or boolean dtypes.
      */
     public static function toF32Bytes(DType $dtype, string $bytes): string
@@ -70,7 +72,9 @@ final class FloatCodec
     /**
      * Encode floats as little-endian F32 bytes.
      *
-     * @param list<float> $values
+     * @param list<float> $values Values to encode; each is rounded to the nearest F32.
+     *
+     * @return string Little-endian F32 bytes, 4 per value.
      */
     public static function encodeF32(array $values): string
     {
@@ -90,6 +94,10 @@ final class FloatCodec
      * A BF16 value is exactly the upper 16 bits of an F32, so in little-endian
      * order each F32 is two zero bytes (the dropped low mantissa bits) followed
      * by the two BF16 bytes.
+     *
+     * @param string $bytes Raw BF16 data, 2 bytes per value, little-endian.
+     *
+     * @return string Little-endian F32 bytes, 4 per value.
      */
     private static function bf16ToF32Bytes(string $bytes): string
     {
@@ -107,7 +115,9 @@ final class FloatCodec
      *
      * Bit layout: [15] sign, [14..10] exponent (bias 15), [9..0] mantissa.
      *
-     * @return list<float>
+     * @param string $bytes Raw F16 data, 2 bytes per value, little-endian.
+     *
+     * @return list<float> Decoded values, zero-indexed.
      */
     private static function decodeF16(string $bytes): array
     {

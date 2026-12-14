@@ -66,6 +66,10 @@ final class SafetensorsReader
      * Validation checks that every tensor has a known dtype, a well-formed
      * shape, offsets inside the file, and a byte length matching its shape.
      *
+     * @param string $path Path to a .safetensors file.
+     *
+     * @return self Reader with the header parsed; tensor data is read on demand.
+     *
      * @throws InvalidArgumentException If the file does not exist.
      * @throws RuntimeException         If the file cannot be read or is not valid safetensors.
      */
@@ -141,7 +145,7 @@ final class SafetensorsReader
     /**
      * All tensors, keyed by name, in the order they appear in the header.
      *
-     * @return array<string, TensorInfo>
+     * @return array<string, TensorInfo> Tensor name => header information.
      */
     public function tensors(): array
     {
@@ -151,7 +155,7 @@ final class SafetensorsReader
     /**
      * Free-form metadata from the "__metadata__" header entry (e.g. ["format" => "pt"]).
      *
-     * @return array<string, string>
+     * @return array<string, string> Metadata key => value; [] if absent.
      */
     public function metadata(): array
     {
@@ -160,6 +164,10 @@ final class SafetensorsReader
 
     /**
      * Whether a tensor with this exact name exists.
+     *
+     * @param string $name Tensor name as written in the header.
+     *
+     * @return bool True if the tensor is in the header.
      */
     public function has(string $name): bool
     {
@@ -168,6 +176,10 @@ final class SafetensorsReader
 
     /**
      * Header information for one tensor.
+     *
+     * @param string $name Tensor name as written in the header.
+     *
+     * @return TensorInfo The tensor's dtype, shape and offsets.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      */
@@ -182,6 +194,10 @@ final class SafetensorsReader
      *
      * Loads the whole tensor into one string; use streamRaw() for large tensors
      * when memory matters.
+     *
+     * @param string $name Tensor name as written in the header.
+     *
+     * @return string The tensor's bytes; empty for a zero-element tensor.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      * @throws RuntimeException         On I/O errors.
@@ -206,7 +222,7 @@ final class SafetensorsReader
      * @param string $name       Tensor name.
      * @param int    $chunkBytes Target chunk size in bytes (default 4 MiB).
      *
-     * @return Generator<int, string>
+     * @return Generator<int, string> Chunks of raw bytes, in order.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      * @throws RuntimeException         On I/O errors.
@@ -235,7 +251,9 @@ final class SafetensorsReader
      *
      * For a [rows, cols] matrix, element (r, c) is at index r * cols + c.
      *
-     * @return list<float>
+     * @param string $name Tensor name as written in the header.
+     *
+     * @return list<float> All elements, row-major.
      *
      * @throws InvalidArgumentException If the tensor does not exist or is not a float type.
      * @throws RuntimeException         On I/O errors.
@@ -253,6 +271,8 @@ final class SafetensorsReader
     /**
      * Move the file pointer to an offset relative to the data section.
      *
+     * @param int $offset Byte offset from the start of the data section.
+     *
      * @throws RuntimeException If the seek fails.
      */
     private function seek(int $offset): void
@@ -268,6 +288,8 @@ final class SafetensorsReader
      * @param string $name     Tensor name (header key).
      * @param mixed  $entry    Decoded JSON value for the key.
      * @param int    $dataSize Size of the data section in bytes, used for bounds checks.
+     *
+     * @return TensorInfo Validated tensor description.
      *
      * @throws RuntimeException If the entry is malformed or inconsistent.
      */
@@ -315,7 +337,10 @@ final class SafetensorsReader
      * fread() may return fewer bytes than asked for (e.g. on network streams),
      * so loop until the buffer is full.
      *
-     * @param resource $handle
+     * @param resource $handle Open file handle, positioned at the first byte to read.
+     * @param int      $length Number of bytes to read.
+     *
+     * @return string Exactly $length bytes.
      *
      * @throws RuntimeException If end of file is reached first.
      */

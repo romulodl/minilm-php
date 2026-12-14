@@ -190,6 +190,7 @@ final class WeightConverter
      *
      * All problems are collected and reported together.
      *
+     * @param SafetensorsReader         $reader      Open reader for the source checkpoint.
      * @param array<string, string>    $sourceNames Canonical name => source name.
      * @param array<string, list<int>> $expected    Canonical name => expected shape.
      *

@@ -58,6 +58,8 @@ final class ModelLoader
      * @param string $directory      Directory written by WeightConverter.
      * @param bool   $verifyChecksum Also SHA-256 the whole weights.bin against the index (reads ~90 MB).
      *
+     * @return self Loader ready to read tensors.
+     *
      * @throws InvalidArgumentException If the directory holds no converted model.
      * @throws RuntimeException         If the files are from another format version, truncated or corrupt.
      */
@@ -104,6 +106,8 @@ final class ModelLoader
 
     /**
      * Architecture hyper-parameters from the copied config.json.
+     *
+     * @return ModelConfig Model hyper-parameters.
      */
     public function config(): ModelConfig
     {
@@ -112,6 +116,8 @@ final class ModelLoader
 
     /**
      * The converted model directory (also holds vocab.txt and the tokenizer files).
+     *
+     * @return string Directory path, without trailing slash.
      */
     public function directory(): string
     {
@@ -121,7 +127,7 @@ final class ModelLoader
     /**
      * All tensor names, in storage (forward-pass) order.
      *
-     * @return list<string>
+     * @return list<string> Tensor names.
      */
     public function names(): array
     {
@@ -130,6 +136,10 @@ final class ModelLoader
 
     /**
      * Whether a tensor with this name exists.
+     *
+     * @param string $name Tensor name, e.g. "embeddings.LayerNorm.weight".
+     *
+     * @return bool True if the tensor is in the index.
      */
     public function has(string $name): bool
     {
@@ -139,7 +149,9 @@ final class ModelLoader
     /**
      * Shape of a tensor, e.g. [1536, 384].
      *
-     * @return list<int>
+     * @param string $name Tensor name.
+     *
+     * @return list<int> Dimensions, outermost first.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      */
@@ -151,7 +163,9 @@ final class ModelLoader
     /**
      * Decode a whole tensor as a flat row-major list.
      *
-     * @return list<float>
+     * @param string $name Tensor name, e.g. "encoder.layer.0.attention.self.query.weight".
+     *
+     * @return list<float> All elements, row-major.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      * @throws RuntimeException         On I/O errors.
@@ -200,7 +214,10 @@ final class ModelLoader
     /**
      * Decode a single row of a 2-D tensor. Shorthand for rows($name, [$id])[0].
      *
-     * @return list<float>
+     * @param string $name 2-D tensor name.
+     * @param int    $id   Row index.
+     *
+     * @return list<float> The row's values.
      *
      * @throws InvalidArgumentException If the tensor is missing, not 2-D, or $id is out of range.
      */
@@ -212,7 +229,9 @@ final class ModelLoader
     /**
      * Index entry for a tensor.
      *
-     * @return array{shape: list<int>, offset: int, length: int}
+     * @param string $name Tensor name.
+     *
+     * @return array{shape: list<int>, offset: int, length: int} Shape plus byte offset and length in weights.bin.
      *
      * @throws InvalidArgumentException If the tensor does not exist.
      */
@@ -224,7 +243,10 @@ final class ModelLoader
     /**
      * Read $length bytes at absolute $offset in weights.bin and decode them as F32.
      *
-     * @return list<float>
+     * @param int $offset Absolute byte offset in weights.bin.
+     * @param int $length Number of bytes to read; a multiple of 4.
+     *
+     * @return list<float> Decoded values.
      *
      * @throws RuntimeException On seek/read errors.
      */

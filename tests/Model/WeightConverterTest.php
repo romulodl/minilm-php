@@ -137,7 +137,7 @@ final class WeightConverterTest extends TestCase
      * Writes a checkpoint mimicking a real one: "bert." prefix, a mix of F32/F16/BF16,
      * plus tensors the converter must drop.
      *
-     * @param array<string, list<int>> $tensors
+     * @param array<string, list<int>> $tensors Canonical tensor name => shape to write.
      */
     private function writeCheckpoint(array $tensors): void
     {

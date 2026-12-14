@@ -50,6 +50,8 @@ enum DType: string
      *
      * Used to validate that a tensor's data_offsets span exactly
      * product(shape) * byteSize() bytes.
+     *
+     * @return int Bytes per element: 1, 2, 4 or 8.
      */
     public function byteSize(): int
     {
@@ -63,6 +65,8 @@ enum DType: string
 
     /**
      * Whether this is a floating-point type that FloatCodec can decode.
+     *
+     * @return bool True for F64, F32, F16 and BF16.
      */
     public function isFloat(): bool
     {

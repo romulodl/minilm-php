@@ -31,6 +31,8 @@ final readonly class TensorInfo
 
     /**
      * Number of elements: the product of all dimensions (1 for a scalar, 0 if any dimension is 0).
+     *
+     * @return int Number of elements.
      */
     public function elementCount(): int
     {
@@ -39,6 +41,8 @@ final readonly class TensorInfo
 
     /**
      * Number of bytes the tensor occupies in the file.
+     *
+     * @return int Size in bytes.
      */
     public function byteLength(): int
     {
