@@ -1,0 +1,5 @@
+/vendor/
+/models/source/
+/models/*/weights.bin
+
+info.md
