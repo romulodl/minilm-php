@@ -25,10 +25,11 @@
         "ext-mbstring": "*"
     },
     "scripts": {
-        "test": "php tests/run.php",
+        "test": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tests/run.php",
         "download-model": "php tools/download-model.php",
         "convert-weights": "php tools/convert-weights.php",
         "tokenizer-fixtures": "python3 tools/generate-tokenizer-fixtures.py",
-        "benchmark": "php -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/benchmark-tensor.php"
+        "benchmark": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/benchmark-tensor.php",
+        "encode": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/encode.php"
     }
 }
