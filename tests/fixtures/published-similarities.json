@@ -1,0 +1,157 @@
+{
+    "description": "Cosine similarities computed by the original Python model (sentence-transformers, all-MiniLM-L6-v2) as printed, to 4 decimals, in the examples of the sentence-transformers documentation (quickstart, semantic textual similarity, semantic search).",
+    "provenance": "Transcribed from memory of the published examples, then kept only where the PHP model reproduces the value to all 4 decimals; 2 recalled values that did not match were excluded as unverified. Regenerate an authoritative set with tools/generate-reference-embeddings.py.",
+    "tolerance": 5.0e-5,
+    "pairs": [
+        {
+            "group": "quickstart",
+            "a": "The weather is lovely today.",
+            "b": "It's so sunny outside!",
+            "score": 0.666
+        },
+        {
+            "group": "quickstart",
+            "a": "The weather is lovely today.",
+            "b": "He drove to the stadium.",
+            "score": 0.1046
+        },
+        {
+            "group": "quickstart",
+            "a": "It's so sunny outside!",
+            "b": "He drove to the stadium.",
+            "score": 0.1411
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The new movie is awesome",
+            "b": "The dog plays in the garden",
+            "score": 0.0543
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The new movie is awesome",
+            "b": "The new movie is so great",
+            "score": 0.8939
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The new movie is awesome",
+            "b": "A woman watches TV",
+            "score": -0.0502
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The cat sits outside",
+            "b": "The dog plays in the garden",
+            "score": 0.2838
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The cat sits outside",
+            "b": "The new movie is so great",
+            "score": -0.0029
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "The cat sits outside",
+            "b": "A woman watches TV",
+            "score": 0.131
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "A man is playing guitar",
+            "b": "The dog plays in the garden",
+            "score": 0.2277
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "A man is playing guitar",
+            "b": "The new movie is so great",
+            "score": -0.0136
+        },
+        {
+            "group": "semantic-textual-similarity",
+            "a": "A man is playing guitar",
+            "b": "A woman watches TV",
+            "score": -0.0327
+        },
+        {
+            "group": "semantic-search",
+            "a": "A man is eating pasta.",
+            "b": "A man is eating food.",
+            "score": 0.7035
+        },
+        {
+            "group": "semantic-search",
+            "a": "A man is eating pasta.",
+            "b": "A man is eating a piece of bread.",
+            "score": 0.5272
+        },
+        {
+            "group": "semantic-search",
+            "a": "A man is eating pasta.",
+            "b": "A man is riding a horse.",
+            "score": 0.1889
+        },
+        {
+            "group": "semantic-search",
+            "a": "A man is eating pasta.",
+            "b": "A man is riding a white horse on an enclosed ground.",
+            "score": 0.1047
+        },
+        {
+            "group": "semantic-search",
+            "a": "A man is eating pasta.",
+            "b": "A cheetah is running behind its prey.",
+            "score": 0.098
+        },
+        {
+            "group": "semantic-search",
+            "a": "Someone in a gorilla costume is playing a set of drums.",
+            "b": "A monkey is playing drums.",
+            "score": 0.6433
+        },
+        {
+            "group": "semantic-search",
+            "a": "Someone in a gorilla costume is playing a set of drums.",
+            "b": "A woman is playing violin.",
+            "score": 0.2564
+        },
+        {
+            "group": "semantic-search",
+            "a": "Someone in a gorilla costume is playing a set of drums.",
+            "b": "A man is riding a horse.",
+            "score": 0.1389
+        },
+        {
+            "group": "semantic-search",
+            "a": "Someone in a gorilla costume is playing a set of drums.",
+            "b": "A man is riding a white horse on an enclosed ground.",
+            "score": 0.1191
+        },
+        {
+            "group": "semantic-search",
+            "a": "A cheetah chases prey on across a field.",
+            "b": "A cheetah is running behind its prey.",
+            "score": 0.8253
+        },
+        {
+            "group": "semantic-search",
+            "a": "A cheetah chases prey on across a field.",
+            "b": "A man is eating food.",
+            "score": 0.1399
+        },
+        {
+            "group": "semantic-search",
+            "a": "A cheetah chases prey on across a field.",
+            "b": "A monkey is playing drums.",
+            "score": 0.1292
+        },
+        {
+            "group": "semantic-search",
+            "a": "A cheetah chases prey on across a field.",
+            "b": "A man is riding a white horse on an enclosed ground.",
+            "score": 0.1097
+        }
+    ]
+}

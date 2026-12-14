@@ -9,6 +9,7 @@ use MinilmPhp\Layers\Encoder;
 use MinilmPhp\Model\ModelLoader;
 use MinilmPhp\Tensor\Matrix;
 use MinilmPhp\Tensor\Operations;
+use MinilmPhp\Tests\SharedModel;
 use MinilmPhp\Tests\TestCase;
 use MinilmPhp\Tokenizer\Tokenizer;
 
@@ -20,21 +21,19 @@ use MinilmPhp\Tokenizer\Tokenizer;
  */
 final class EncoderTest extends TestCase
 {
-    private const MODEL_DIR = __DIR__ . '/../../models/all-minilm-l6-v2';
-
-    /** Shared across tests: loading takes ~1 s and ~310 MB. */
+    /** Shared with other test classes through SharedModel: loading takes ~1 s and ~310 MB. */
     private static ?Encoder $encoder = null;
     private static ?Tokenizer $tokenizer = null;
     private static ?ModelLoader $model = null;
 
     public function setUp(): void
     {
-        if (!is_file(self::MODEL_DIR . '/weights.php')) {
+        if (!SharedModel::available()) {
             $this->skip('model not converted (composer download-model && composer convert-weights)');
         }
-        self::$model ??= ModelLoader::load(self::MODEL_DIR);
-        self::$encoder ??= Encoder::fromLoader(self::$model);
-        self::$tokenizer ??= Tokenizer::fromDirectory(self::MODEL_DIR);
+        self::$model ??= SharedModel::loader();
+        self::$encoder ??= SharedModel::model()->encoder();
+        self::$tokenizer ??= SharedModel::model()->tokenizer();
     }
 
     public function testReproducesPublishedSimilarities(): void
