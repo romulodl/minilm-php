@@ -195,7 +195,22 @@ final class ModelLoader
             throw new InvalidArgumentException("{$name} is not a 2-D tensor");
         }
 
-        return Matrix::fromFlat($this->floats($name), $shape[0], $shape[1]);
+        [$rows, $cols] = $shape;
+        $entry = $this->entry($name);
+        if ($rows <= 0 || $cols <= 0 || $entry['length'] !== $rows * $cols * 4) {
+            return Matrix::fromFlat($this->floats($name), $rows, $cols);
+        }
+
+        // Unpack directly into rows. A tensor-sized flat array would have to
+        // be reindexed and then copied again by array_chunk().
+        $bytes = $this->readBytes($entry['offset'], $entry['length']);
+        $format = 'g' . $cols;
+        $data = [];
+        for ($i = 0; $i < $rows; ++$i) {
+            $data[] = array_values(unpack($format, $bytes, $i * $cols * 4));
+        }
+
+        return new Matrix($data, $rows, $cols);
     }
 
     /**
@@ -308,8 +323,14 @@ final class ModelLoader
      */
     private function decode(int $offset, int $length): array
     {
+        // 'g*' = little-endian F32; unpack() keys start at 1.
+        return array_values(unpack('g*', $this->readBytes($offset, $length)));
+    }
+
+    private function readBytes(int $offset, int $length): string
+    {
         if ($length === 0) {
-            return [];
+            return '';
         }
         if (fseek($this->handle, $offset) !== 0) {
             throw new RuntimeException('Seek failed in weights.bin');
@@ -325,7 +346,6 @@ final class ModelLoader
             $bytes .= $chunk;
         }
 
-        // 'g*' = little-endian F32; unpack() keys start at 1, so re-index from 0.
-        return array_values(unpack('g*', $bytes));
+        return $bytes;
     }
 }
