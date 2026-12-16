@@ -1,0 +1,8 @@
+string(6) "8.4.28"
+string(1) "0"
+string(7) "tracing"
+string(0) ""
+NULL
+......
+
+OK: 6 passed, 0 failed, 0 skipped, 46 assertions (81.88s, peak 240.0 MB)

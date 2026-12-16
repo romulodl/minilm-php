@@ -1,0 +1,5 @@
+{"i":0,"k":null,"queryHit":false,"hits":0,"misses":2000,"calls":2001,"evictions":0,"sha":"f88485afa32c127e7314977f3ce9fab8c828f6d77dc4cf173bae65ea22de74bc"}
+{"i":1,"k":null,"queryHit":true,"hits":999,"misses":1001,"calls":1001,"evictions":500,"sha":"f88485afa32c127e7314977f3ce9fab8c828f6d77dc4cf173bae65ea22de74bc"}
+{"i":2,"k":null,"queryHit":true,"hits":999,"misses":1001,"calls":1001,"evictions":500,"sha":"f88485afa32c127e7314977f3ce9fab8c828f6d77dc4cf173bae65ea22de74bc"}
+{"i":3,"k":17,"queryHit":true,"hits":999,"misses":1001,"calls":1001,"evictions":500,"sha":"e437526c925437a1176fe1cc2569e74b777ff055c74bf6c9f08a95c409bd2d9c"}
+["disabled",4,"1e9b0b2c098c1e4cc99923d8375b6f905d3a122d601ebfaa4e1e77ddff76cbd4"]

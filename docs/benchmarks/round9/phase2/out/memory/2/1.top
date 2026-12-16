@@ -1,0 +1,15 @@
+Processes: 667 total, 2 running, 665 sleeping, 4780 threads 
+2026/12/16 11:22:03
+Load Avg: 1.99, 3.15, 3.69 
+CPU usage: 2.77% user, 9.79% sys, 87.43% idle 
+SharedLibs: 456M resident, 122M data, 79M linkedit.
+MemRegions: 856831 total, 4387M resident, 215M private, 2302M shared.
+PhysMem: 15G used (2327M wired, 4825M compressor), 64M unused.
+VM: 324T vsize, 5703M framework vsize, 976848(0) swapins, 1570096(0) swapouts.
+Networks: packets: 94015952/97G in, 74573937/76G out.
+Disks: 55327777/1507G read, 125577473/2359G written.
+
+PID    MEM  RPRVT COW
+53494  231M 25M   587
+53493  230M 25M   583
+53490  229M 3648K 306

@@ -86,8 +86,12 @@ final class LayersUnitTest extends TestCase
                 $lastOnly = array_fill(0, $n, 0);
                 $lastOnly[$n - 1] = 1;
                 $masks[] = $lastOnly;
+                $firstOnly = array_fill(0, $n, 0);
+                $firstOnly[0] = 1;
+                $masks[] = $firstOnly;
+                $masks[] = array_map(static fn (int $i): int => (int) ($i % 3 !== 1), range(0, $n - 1));
             }
-            if ($n === 17 || $n === 65) {
+            if ($n === 17 || $n === 64 || $n === 65 || $n === 79) {
                 $this->assertThrows(InvalidArgumentException::class, fn () => $attention->forward($x, [1]), 'mask length');
                 $this->assertThrows(InvalidArgumentException::class, fn () => $attention->forward($x, array_fill(0, $n, 0)), 'every column');
             }

@@ -1,0 +1,17 @@
+PHP 8.4.28, JIT ON, 16 tokens
+
+One encoder layer:
+  Q projection  [N,384]·[384,384]ᵀ     0.40 ms  11711 MFLOP/s
+  K projection                           0.40 ms  11739 MFLOP/s
+  V projection                           0.41 ms  11533 MFLOP/s
+  attention, 12 heads (QKᵀ, softmax, PV)     0.35 ms   1130 MFLOP/s
+  attention output projection            0.40 ms  11766 MFLOP/s
+  residual add + LayerNorm               0.08 ms 
+  FFN up    [N,384]·[1536,384]ᵀ       1.56 ms  12114 MFLOP/s
+  GELU (exact, erf)                      0.39 ms 
+  FFN down  [N,1536]·[384,1536]ᵀ      1.53 ms  12296 MFLOP/s
+  residual add + LayerNorm               0.08 ms 
+
+  one layer                              5.61 ms
+  estimated forward pass                33.64 ms  (6 layers)
+  peak memory                            54.2 MB

@@ -1,0 +1,4 @@
+9af7ef0b5b0474970922d3aaeabbdeafbf960bd88e2f52dd3c81d5fb86b7658d  src/Tasks/Embeddings.php
+6942c9ee42fc056e53faedbdd7ba43e1276fc287fe40896e7acaeeeef83c846c  src/Tasks/Similarity.php
+971484914801cd63483ba9a3582f57c633fa9b0be1e92d3f08cb345a6fa6fefe  src/Model/MiniLM.php
+066bdd58df331b87d0dc94e2894651b10cb749a4019164d6bce67fbb18f02ed8  tools/benchmark-inference.php

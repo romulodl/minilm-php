@@ -18,7 +18,7 @@ use MinilmPhp\Tokenizer\Encoding;
  * The output is one contextual 384-dimensional vector per token (Hugging
  * Face's last_hidden_state). Stage 05 pools these into a sentence embedding.
  *
- * Loading reads all encoder weights into memory (~310 MB as PHP arrays, ~1 s);
+ * Loading keeps MiniLM's encoder weights in memory (about 215 MB on 64-bit PHP);
  * create one Encoder and reuse it.
  */
 final readonly class Encoder

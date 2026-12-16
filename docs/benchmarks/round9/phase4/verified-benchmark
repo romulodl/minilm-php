@@ -1,0 +1,18 @@
+Composer could not detect the root package (vinojcardoza/minilm-php) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+PHP 8.4.28, JIT ON, 16 tokens
+
+One encoder layer:
+  Q projection  [N,384]·[384,384]ᵀ     0.39 ms  12164 MFLOP/s
+  K projection                           0.39 ms  12194 MFLOP/s
+  V projection                           0.39 ms  12068 MFLOP/s
+  attention, 12 heads (QKᵀ, softmax, PV)     0.33 ms   1199 MFLOP/s
+  attention output projection            0.39 ms  12038 MFLOP/s
+  residual add + LayerNorm               0.08 ms 
+  FFN up    [N,384]·[1536,384]ᵀ       1.51 ms  12465 MFLOP/s
+  GELU (exact, erf)                      0.38 ms 
+  FFN down  [N,1536]·[384,1536]ᵀ      1.48 ms  12744 MFLOP/s
+  residual add + LayerNorm               0.08 ms 
+
+  one layer                              5.42 ms
+  estimated forward pass                32.50 ms  (6 layers)
+  peak memory                            54.2 MB

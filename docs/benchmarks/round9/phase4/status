@@ -1,0 +1,43 @@
+## perf/minilm-inference...fork/perf/minilm-inference
+ M README.md
+ M composer.json
+ M src/Layers/Attention.php
+ M src/Layers/Embedding.php
+ M src/Layers/Encoder.php
+ M src/Layers/FeedForward.php
+ M src/Model/MiniLM.php
+ M src/Model/ModelLoader.php
+ M src/Tasks/Embeddings.php
+ M src/Tensor/DenseKernel.php
+ M src/Tensor/DenseTallKernel.php
+ M tests/Layers/EncoderTest.php
+ M tests/Layers/LayersUnitTest.php
+ M tests/Model/WeightConverterTest.php
+ M tests/Tensor/OperationsTest.php
+ M tests/Tensor/RealWeightsTest.php
+ M tools/generate-dense.php
+?? OPTIMIZATION.md
+?? OPTIMIZATION_FOLLOWUP.md
+?? OPTIMIZATION_LOG.md
+?? OPTIMIZATION_ROUND3.md
+?? OPTIMIZATION_ROUND4.md
+?? OPTIMIZATION_ROUND5.md
+?? OPTIMIZATION_ROUND6.md
+?? OPTIMIZATION_ROUND7.md
+?? OPTIMIZATION_ROUND9.md
+?? bin/minilm-embed
+?? docs/benchmarks/
+?? docs/round9/
+?? src/Cli/
+?? src/Layers/LinearProjections.php
+?? src/Tensor/DenseAttentionKernel.php
+?? src/Tensor/ProjectionBlocks.php
+?? tests/Cli/
+?? tests/Tasks/CachePolicyTest.php
+?? tests/Tasks/cache-policy.php
+?? tests/Tensor/ProjectionBlocksTest.php
+?? tools/benchmark-cache.php
+?? tools/benchmark-cli.php
+?? tools/cli-corpus.php
+?? tools/cli-reference.php
+3b16db0dfd3e9c1bf3f7a05ddb5ead2db3935c80

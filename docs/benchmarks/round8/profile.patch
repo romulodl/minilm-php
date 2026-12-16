@@ -1,0 +1,39 @@
+--- a/src/Tensor/DenseKernel.php
++++ b/src/Tensor/DenseKernel.php
+@@ -55,6 +55,18 @@
+ 
+     /** @param list<float> $init */
+     public static function project(Matrix $a, Matrix|ProjectionBlocks $b, array $init): Matrix
++    {
++        if (!$b instanceof ProjectionBlocks) {
++            return self::projectImpl($a, $b, $init);
++        }
++        $t = hrtime(true);
++        $out = self::projectImpl($a, $b, $init);
++        $shape = $a->cols . 'x' . count($init);
++        $GLOBALS['proj'][$shape][] = hrtime(true) - $t;
++        return $out;
++    }
++
++    private static function projectImpl(Matrix $a, Matrix|ProjectionBlocks $b, array $init): Matrix
+     {
+         $jit = self::jitEnabled();
+         $useTwelve = $jit && count($init) % 12 === 0;
+--- a/tools/benchmark-inference.php
++++ b/tools/benchmark-inference.php
+@@ -17,6 +17,7 @@
+ $load = (hrtime(true) - $start) / 1e6;
+ $cold = in_array('--cold', $argv, true);
+ for ($i = 0; $i <= ($cold ? 0 : 10); ++$i) {
++    $GLOBALS['proj'] = [];
+     $result = [];
+     $times = [];
+     $begin = hrtime(true);
+@@ -28,6 +29,6 @@
+     $ms = (hrtime(true) - $begin) / 1e6;
+     if ($cold || $i > 0) {
+         echo json_encode([$ms + ($cold ? $load : 0), $load, memory_get_peak_usage(), ...$times,
+-            hash('sha256', serialize($result))]), PHP_EOL;
++            hash('sha256', serialize($result)), array_map('array_sum', $GLOBALS['proj'])]), PHP_EOL;
+     }
+ }

@@ -1,0 +1,40 @@
+--- a/tools/generate-dense.php
++++ b/tools/generate-dense.php
+@@ -178,14 +178,21 @@
+     // Three consecutive terms share a load and store of the running sum.
+     // Start with the sum, not a subtotal: PHP evaluates these adds left to right.
+     // Fetch each activation at its first use, then stream one weight triple at a time.
+-    $code .= "            for (\$k = 0; \$k < \$end; \$k += 3) {\n";
+     if ($panel) {
+-        $code .= "                \$base = \$k * $height;\n";
+-    }
+-    if (!$panel) {
+-        $code .= "                \$k1 = \$k + 1;\n                \$k2 = \$k + 2;\n";
++        $step = 3 * $height;
++        $code .= "            \$limit = \$end * $height;\n";
++        $code .= "            for (\$base = 0, \$p0 = \$offset; \$base < \$limit; \$base += $step, \$p0 += 3) {\n";
++        $code .= "                \$p1 = \$p0 + 1;\n                \$p2 = \$p0 + 2;\n";
++    } else {
++        $code .= "            for (\$k = 0; \$k < \$end; \$k += 3) {\n";
++        if ($panel) {
++            $code .= "                \$base = \$k * $height;\n";
++        }
++        if (!$panel) {
++            $code .= "                \$k1 = \$k + 1;\n                \$k2 = \$k + 2;\n";
++        }
++        $code .= "                \$p0 = \$k + \$offset;\n                \$p1 = \$p0 + 1;\n                \$p2 = \$p0 + 2;\n";
+     }
+-    $code .= "                \$p0 = \$k + \$offset;\n                \$p1 = \$p0 + 1;\n                \$p2 = \$p0 + 2;\n";
+     foreach ($columns as $c) {
+         $code .= "                \$u0 = \$w{$c}[\$p0];\n";
+         $code .= "                \$u1 = \$w{$c}[\$p1];\n";
+@@ -215,6 +222,9 @@
+         $code .= "                \$v{$r}_0 = \$v{$r}_1 = \$v{$r}_2 = 0.0;\n";
+     }
+     $code .= "            }\n";
++    if ($panel) {
++        $code .= "            \$k = \$end;\n";
++    }
+     // On the interpreter this loop covers the whole input. Advance the
+     // stream cursor instead of recomputing its absolute address per term.
+     $code .= "            for (\$p0 = \$k + \$offset; \$k < \$width; ++\$k, ++\$p0) {\n";

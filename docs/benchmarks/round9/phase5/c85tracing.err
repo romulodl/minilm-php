@@ -1,0 +1,7 @@
+Wed Dec 16 16:36:56 2026 (83396): Message opcache.file_cache running with PHP build ID: 11e97380068621c631174c51a3d183c3
+Wed Dec 16 16:36:56 2026 (83396): Message Cached script '/private/tmp/minilm5.Ewh7cNzK/base/vendor/autoload.php'
+Wed Dec 16 16:36:56 2026 (83396): Message Added key 'vendor/autoload.php:324833:302706:'
+Wed Dec 16 16:36:56 2026 (83396): Message Cached script '/private/tmp/minilm5.Ewh7cNzK/base/vendor/composer/autoload_real.php'
+Wed Dec 16 16:36:56 2026 (83396): Message Cached script '/private/tmp/minilm5.Ewh7cNzK/base/vendor/composer/platform_check.php'
+Wed Dec 16 16:36:56 2026 (83396): Message Cached script '/private/tmp/minilm5.Ewh7cNzK/base/vendor/composer/ClassLoader.php'
+Wed Dec 16 16:36:56 2026 (83396): Message Cached script '/private/tmp/minilm5.Ewh7cNzK/base/vendor/composer/autoload_static.php'

@@ -1,0 +1,68 @@
+--- dynamic/src/Cli/WorkerPool.php	2026-12-16 10:06:07
++++ fixed/src/Cli/WorkerPool.php	2026-12-16 10:01:37
+@@ -37,8 +37,6 @@
+         }
+         pcntl_signal(SIGPIPE, SIG_IGN);
+         $done = false;
+-        $inputBlocking = stream_get_meta_data(STDIN)['blocked'] ?? true;
+-        $outputBlocking = stream_get_meta_data(STDOUT)['blocked'] ?? true;
+         try {
+             for ($i = 0; $i < $count; ++$i) {
+                 $this->checkSignal();
+@@ -80,8 +78,6 @@
+             $this->dispatch($count);
+             $done = true;
+         } finally {
+-            stream_set_blocking(STDIN, $inputBlocking);
+-            stream_set_blocking(STDOUT, $outputBlocking);
+             foreach ($this->sockets as $socket) {
+                 fclose($socket);
+             }
+@@ -136,14 +132,14 @@
+     private function dispatch(int $count): void
+     {
+         $next = $issued = 1;
+-        $jobs = $pending = $replies = $ready = [];
++        $jobs = $pending = $replies = $ready = $queue = [];
+         $input = '';
+         $eof = false;
+         while (!$eof || $input !== '' || $issued !== $next) {
+             $this->checkSignal();
+             $read = $this->sockets;
+             $write = [];
+-            while ($issued - $next < 16 * $count && count($jobs) < $count) {
++            while ($issued - $next < 16 * $count) {
+                 $end = strpos($input, "\n");
+                 if ($end === false && !$eof) {
+                     $read['stdin'] = STDIN;
+@@ -152,13 +148,16 @@
+                 if ($input === '') {
+                     break;
+                 }
+-                $id = array_key_first(array_diff_key($this->sockets, $jobs));
+-                $jobs[$id] = $issued++;
+-                // Preserve an unterminated final CR by adding a full CRLF delimiter.
+-                $pending[$id] = $end === false ? $input . "\r\n" : substr($input, 0, $end + 1);
++                $id = ($issued - 1) % $count;
++                $queue[$id][] = [$issued++, $end === false ? $input . "\r\n" : substr($input, 0, $end + 1)];
+                 $input = $end === false ? '' : substr($input, $end + 1);
+-                $replies[$id] = '';
+             }
++            foreach ($queue as $id => $lines) {
++                if ($lines && !isset($jobs[$id])) {
++                    [$jobs[$id], $pending[$id]] = array_shift($queue[$id]);
++                    $replies[$id] = '';
++                }
++            }
+             foreach ($pending as $id => $_) {
+                 $write[$id] = $this->sockets[$id];
+             }
+@@ -202,7 +201,7 @@
+                 $line = $stdout ? $next : $jobs[$id];
+                 $bytes = $stdout ? $ready[$line] : $pending[$id];
+                 $written = @fwrite($socket, substr($bytes, 0, 16384));
+-                if ($written === false || ($written === 0 && feof($socket))) {
++                if (!$written) {
+                     throw new RuntimeException("line $line: write failed");
+                 }
+                 if ($stdout) {

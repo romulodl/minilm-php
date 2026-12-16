@@ -1,0 +1,1 @@
+restore=$(mktemp -d); cp -Rp /tmp/r9workers.GJXWp6Ko/backup/. "$restore/"; echo "$restore"

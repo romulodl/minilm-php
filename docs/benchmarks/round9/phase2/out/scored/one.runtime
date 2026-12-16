@@ -1,0 +1,5 @@
+["8.4.28",{"enabled":true,"on":true,"kind":5,"opt_level":4,"opt_flags":6,"buffer_size":134217712,"buffer_free":134213784},"\/private\/tmp\/r9.HI4pns\/models","off"]
+/private/tmp/r9workers.GJXWp6Ko/one/src/Model/MiniLM.php
+/private/tmp/r9workers.GJXWp6Ko/one/src/Model/ModelLoader.php
+/private/tmp/r9workers.GJXWp6Ko/one/src/Tensor/DenseKernel.php
+/private/tmp/r9workers.GJXWp6Ko/one/src/Cli/EmbeddingStream.php

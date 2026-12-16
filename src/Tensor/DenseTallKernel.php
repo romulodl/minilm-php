@@ -10,6 +10,11 @@ final class DenseTallKernel
 
     public static function rows9(Matrix $a, Matrix $b, int $i, array $init, int $end): array
     {
+        return self::tile9($a, $b, $i, $init, $end);
+    }
+
+    public static function tile9(Matrix $a, Matrix|ProjectionBlocks $b, int $i, array $init, int $end): array
+    {
         $x0 = $a->data[$i];
         $out0 = [];
         $x1 = $a->data[$i + 1];
@@ -28,8 +33,9 @@ final class DenseTallKernel
         $out7 = [];
         $x8 = $a->data[$i + 8];
         $out8 = [];
-        $rows = $b->data;
-        $m = $b->rows;
+        $rows = $b instanceof Matrix ? $b->data : [];
+        $m = count($init);
+        $stride = $b->rows;
         $width = $a->cols;
         $panel = [];
         for ($p = 0; $p < $end; $p += 3) {
@@ -62,37 +68,47 @@ final class DenseTallKernel
             $panel[] = $x8[$p + 2];
         }
         for ($j = 0; $j < $m; $j += 12) {
-            $w0 = $rows[$j];
+            if ($b instanceof ProjectionBlocks) {
+                $segment = intdiv($j, 48);
+                $rows = $b->blocks[$segment]->data;
+                $slot = $j % 48;
+                $offset = $b->offsets[$segment];
+            } else {
+                $slot = $j % $stride;
+                $offset = intdiv($j, $stride) * $width;
+            }
+            $w0 = $rows[$slot];
             $s0_0 = $s1_0 = $s2_0 = $s3_0 = $s4_0 = $s5_0 = $s6_0 = $s7_0 = $s8_0 = $init[$j];
-            $w1 = $rows[$j + 1];
+            $w1 = $rows[$slot + 1];
             $s0_1 = $s1_1 = $s2_1 = $s3_1 = $s4_1 = $s5_1 = $s6_1 = $s7_1 = $s8_1 = $init[$j + 1];
-            $w2 = $rows[$j + 2];
+            $w2 = $rows[$slot + 2];
             $s0_2 = $s1_2 = $s2_2 = $s3_2 = $s4_2 = $s5_2 = $s6_2 = $s7_2 = $s8_2 = $init[$j + 2];
-            $w3 = $rows[$j + 3];
+            $w3 = $rows[$slot + 3];
             $s0_3 = $s1_3 = $s2_3 = $s3_3 = $s4_3 = $s5_3 = $s6_3 = $s7_3 = $s8_3 = $init[$j + 3];
-            $w4 = $rows[$j + 4];
+            $w4 = $rows[$slot + 4];
             $s0_4 = $s1_4 = $s2_4 = $s3_4 = $s4_4 = $s5_4 = $s6_4 = $s7_4 = $s8_4 = $init[$j + 4];
-            $w5 = $rows[$j + 5];
+            $w5 = $rows[$slot + 5];
             $s0_5 = $s1_5 = $s2_5 = $s3_5 = $s4_5 = $s5_5 = $s6_5 = $s7_5 = $s8_5 = $init[$j + 5];
-            $w6 = $rows[$j + 6];
+            $w6 = $rows[$slot + 6];
             $s0_6 = $s1_6 = $s2_6 = $s3_6 = $s4_6 = $s5_6 = $s6_6 = $s7_6 = $s8_6 = $init[$j + 6];
-            $w7 = $rows[$j + 7];
+            $w7 = $rows[$slot + 7];
             $s0_7 = $s1_7 = $s2_7 = $s3_7 = $s4_7 = $s5_7 = $s6_7 = $s7_7 = $s8_7 = $init[$j + 7];
-            $w8 = $rows[$j + 8];
+            $w8 = $rows[$slot + 8];
             $s0_8 = $s1_8 = $s2_8 = $s3_8 = $s4_8 = $s5_8 = $s6_8 = $s7_8 = $s8_8 = $init[$j + 8];
-            $w9 = $rows[$j + 9];
+            $w9 = $rows[$slot + 9];
             $s0_9 = $s1_9 = $s2_9 = $s3_9 = $s4_9 = $s5_9 = $s6_9 = $s7_9 = $s8_9 = $init[$j + 9];
-            $w10 = $rows[$j + 10];
+            $w10 = $rows[$slot + 10];
             $s0_10 = $s1_10 = $s2_10 = $s3_10 = $s4_10 = $s5_10 = $s6_10 = $s7_10 = $s8_10 = $init[$j + 10];
-            $w11 = $rows[$j + 11];
+            $w11 = $rows[$slot + 11];
             $s0_11 = $s1_11 = $s2_11 = $s3_11 = $s4_11 = $s5_11 = $s6_11 = $s7_11 = $s8_11 = $init[$j + 11];
             for ($k = 0; $k < $end; $k += 3) {
                 $base = $k * 9;
-                $k1 = $k + 1;
-                $k2 = $k + 2;
-                $u0 = $w0[$k];
-                $u1 = $w0[$k1];
-                $u2 = $w0[$k2];
+                $p0 = $k + $offset;
+                $p1 = $p0 + 1;
+                $p2 = $p0 + 2;
+                $u0 = $w0[$p0];
+                $u1 = $w0[$p1];
+                $u2 = $w0[$p2];
                 $v0_0 = $panel[$base];
                 $v0_1 = $panel[$base + 1];
                 $v0_2 = $panel[$base + 2];
@@ -129,9 +145,9 @@ final class DenseTallKernel
                 $v8_1 = $panel[$base + 25];
                 $v8_2 = $panel[$base + 26];
                 $s8_0 = $s8_0 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w1[$k];
-                $u1 = $w1[$k1];
-                $u2 = $w1[$k2];
+                $u0 = $w1[$p0];
+                $u1 = $w1[$p1];
+                $u2 = $w1[$p2];
                 $s0_1 = $s0_1 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_1 = $s1_1 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_1 = $s2_1 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -141,9 +157,9 @@ final class DenseTallKernel
                 $s6_1 = $s6_1 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_1 = $s7_1 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_1 = $s8_1 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w2[$k];
-                $u1 = $w2[$k1];
-                $u2 = $w2[$k2];
+                $u0 = $w2[$p0];
+                $u1 = $w2[$p1];
+                $u2 = $w2[$p2];
                 $s0_2 = $s0_2 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_2 = $s1_2 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_2 = $s2_2 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -153,9 +169,9 @@ final class DenseTallKernel
                 $s6_2 = $s6_2 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_2 = $s7_2 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_2 = $s8_2 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w3[$k];
-                $u1 = $w3[$k1];
-                $u2 = $w3[$k2];
+                $u0 = $w3[$p0];
+                $u1 = $w3[$p1];
+                $u2 = $w3[$p2];
                 $s0_3 = $s0_3 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_3 = $s1_3 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_3 = $s2_3 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -165,9 +181,9 @@ final class DenseTallKernel
                 $s6_3 = $s6_3 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_3 = $s7_3 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_3 = $s8_3 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w4[$k];
-                $u1 = $w4[$k1];
-                $u2 = $w4[$k2];
+                $u0 = $w4[$p0];
+                $u1 = $w4[$p1];
+                $u2 = $w4[$p2];
                 $s0_4 = $s0_4 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_4 = $s1_4 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_4 = $s2_4 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -177,9 +193,9 @@ final class DenseTallKernel
                 $s6_4 = $s6_4 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_4 = $s7_4 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_4 = $s8_4 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w5[$k];
-                $u1 = $w5[$k1];
-                $u2 = $w5[$k2];
+                $u0 = $w5[$p0];
+                $u1 = $w5[$p1];
+                $u2 = $w5[$p2];
                 $s0_5 = $s0_5 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_5 = $s1_5 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_5 = $s2_5 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -189,9 +205,9 @@ final class DenseTallKernel
                 $s6_5 = $s6_5 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_5 = $s7_5 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_5 = $s8_5 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w6[$k];
-                $u1 = $w6[$k1];
-                $u2 = $w6[$k2];
+                $u0 = $w6[$p0];
+                $u1 = $w6[$p1];
+                $u2 = $w6[$p2];
                 $s0_6 = $s0_6 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_6 = $s1_6 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_6 = $s2_6 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -201,9 +217,9 @@ final class DenseTallKernel
                 $s6_6 = $s6_6 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_6 = $s7_6 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_6 = $s8_6 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w7[$k];
-                $u1 = $w7[$k1];
-                $u2 = $w7[$k2];
+                $u0 = $w7[$p0];
+                $u1 = $w7[$p1];
+                $u2 = $w7[$p2];
                 $s0_7 = $s0_7 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_7 = $s1_7 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_7 = $s2_7 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -213,9 +229,9 @@ final class DenseTallKernel
                 $s6_7 = $s6_7 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_7 = $s7_7 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_7 = $s8_7 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w8[$k];
-                $u1 = $w8[$k1];
-                $u2 = $w8[$k2];
+                $u0 = $w8[$p0];
+                $u1 = $w8[$p1];
+                $u2 = $w8[$p2];
                 $s0_8 = $s0_8 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_8 = $s1_8 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_8 = $s2_8 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -225,9 +241,9 @@ final class DenseTallKernel
                 $s6_8 = $s6_8 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_8 = $s7_8 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_8 = $s8_8 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w9[$k];
-                $u1 = $w9[$k1];
-                $u2 = $w9[$k2];
+                $u0 = $w9[$p0];
+                $u1 = $w9[$p1];
+                $u2 = $w9[$p2];
                 $s0_9 = $s0_9 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_9 = $s1_9 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_9 = $s2_9 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -237,9 +253,9 @@ final class DenseTallKernel
                 $s6_9 = $s6_9 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_9 = $s7_9 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_9 = $s8_9 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w10[$k];
-                $u1 = $w10[$k1];
-                $u2 = $w10[$k2];
+                $u0 = $w10[$p0];
+                $u1 = $w10[$p1];
+                $u2 = $w10[$p2];
                 $s0_10 = $s0_10 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_10 = $s1_10 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_10 = $s2_10 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -249,9 +265,9 @@ final class DenseTallKernel
                 $s6_10 = $s6_10 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_10 = $s7_10 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
                 $s8_10 = $s8_10 + $v8_0 * $u0 + $v8_1 * $u1 + $v8_2 * $u2;
-                $u0 = $w11[$k];
-                $u1 = $w11[$k1];
-                $u2 = $w11[$k2];
+                $u0 = $w11[$p0];
+                $u1 = $w11[$p1];
+                $u2 = $w11[$p2];
                 $s0_11 = $s0_11 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_11 = $s1_11 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_11 = $s2_11 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -271,7 +287,7 @@ final class DenseTallKernel
                 $v7_0 = $v7_1 = $v7_2 = 0.0;
                 $v8_0 = $v8_1 = $v8_2 = 0.0;
             }
-            for (; $k < $width; ++$k) {
+            for ($p0 = $k + $offset; $k < $width; ++$k, ++$p0) {
                 $v0 = $x0[$k];
                 $v1 = $x1[$k];
                 $v2 = $x2[$k];
@@ -281,7 +297,7 @@ final class DenseTallKernel
                 $v6 = $x6[$k];
                 $v7 = $x7[$k];
                 $v8 = $x8[$k];
-                $w = $w0[$k];
+                $w = $w0[$p0];
                 $s0_0 += $v0 * $w;
                 $s1_0 += $v1 * $w;
                 $s2_0 += $v2 * $w;
@@ -291,7 +307,7 @@ final class DenseTallKernel
                 $s6_0 += $v6 * $w;
                 $s7_0 += $v7 * $w;
                 $s8_0 += $v8 * $w;
-                $w = $w1[$k];
+                $w = $w1[$p0];
                 $s0_1 += $v0 * $w;
                 $s1_1 += $v1 * $w;
                 $s2_1 += $v2 * $w;
@@ -301,7 +317,7 @@ final class DenseTallKernel
                 $s6_1 += $v6 * $w;
                 $s7_1 += $v7 * $w;
                 $s8_1 += $v8 * $w;
-                $w = $w2[$k];
+                $w = $w2[$p0];
                 $s0_2 += $v0 * $w;
                 $s1_2 += $v1 * $w;
                 $s2_2 += $v2 * $w;
@@ -311,7 +327,7 @@ final class DenseTallKernel
                 $s6_2 += $v6 * $w;
                 $s7_2 += $v7 * $w;
                 $s8_2 += $v8 * $w;
-                $w = $w3[$k];
+                $w = $w3[$p0];
                 $s0_3 += $v0 * $w;
                 $s1_3 += $v1 * $w;
                 $s2_3 += $v2 * $w;
@@ -321,7 +337,7 @@ final class DenseTallKernel
                 $s6_3 += $v6 * $w;
                 $s7_3 += $v7 * $w;
                 $s8_3 += $v8 * $w;
-                $w = $w4[$k];
+                $w = $w4[$p0];
                 $s0_4 += $v0 * $w;
                 $s1_4 += $v1 * $w;
                 $s2_4 += $v2 * $w;
@@ -331,7 +347,7 @@ final class DenseTallKernel
                 $s6_4 += $v6 * $w;
                 $s7_4 += $v7 * $w;
                 $s8_4 += $v8 * $w;
-                $w = $w5[$k];
+                $w = $w5[$p0];
                 $s0_5 += $v0 * $w;
                 $s1_5 += $v1 * $w;
                 $s2_5 += $v2 * $w;
@@ -341,7 +357,7 @@ final class DenseTallKernel
                 $s6_5 += $v6 * $w;
                 $s7_5 += $v7 * $w;
                 $s8_5 += $v8 * $w;
-                $w = $w6[$k];
+                $w = $w6[$p0];
                 $s0_6 += $v0 * $w;
                 $s1_6 += $v1 * $w;
                 $s2_6 += $v2 * $w;
@@ -351,7 +367,7 @@ final class DenseTallKernel
                 $s6_6 += $v6 * $w;
                 $s7_6 += $v7 * $w;
                 $s8_6 += $v8 * $w;
-                $w = $w7[$k];
+                $w = $w7[$p0];
                 $s0_7 += $v0 * $w;
                 $s1_7 += $v1 * $w;
                 $s2_7 += $v2 * $w;
@@ -361,7 +377,7 @@ final class DenseTallKernel
                 $s6_7 += $v6 * $w;
                 $s7_7 += $v7 * $w;
                 $s8_7 += $v8 * $w;
-                $w = $w8[$k];
+                $w = $w8[$p0];
                 $s0_8 += $v0 * $w;
                 $s1_8 += $v1 * $w;
                 $s2_8 += $v2 * $w;
@@ -371,7 +387,7 @@ final class DenseTallKernel
                 $s6_8 += $v6 * $w;
                 $s7_8 += $v7 * $w;
                 $s8_8 += $v8 * $w;
-                $w = $w9[$k];
+                $w = $w9[$p0];
                 $s0_9 += $v0 * $w;
                 $s1_9 += $v1 * $w;
                 $s2_9 += $v2 * $w;
@@ -381,7 +397,7 @@ final class DenseTallKernel
                 $s6_9 += $v6 * $w;
                 $s7_9 += $v7 * $w;
                 $s8_9 += $v8 * $w;
-                $w = $w10[$k];
+                $w = $w10[$p0];
                 $s0_10 += $v0 * $w;
                 $s1_10 += $v1 * $w;
                 $s2_10 += $v2 * $w;
@@ -391,7 +407,7 @@ final class DenseTallKernel
                 $s6_10 += $v6 * $w;
                 $s7_10 += $v7 * $w;
                 $s8_10 += $v8 * $w;
-                $w = $w11[$k];
+                $w = $w11[$p0];
                 $s0_11 += $v0 * $w;
                 $s1_11 += $v1 * $w;
                 $s2_11 += $v2 * $w;
@@ -517,6 +533,11 @@ final class DenseTallKernel
 
     public static function rows8(Matrix $a, Matrix $b, int $i, array $init, int $end): array
     {
+        return self::tile8($a, $b, $i, $init, $end);
+    }
+
+    public static function tile8(Matrix $a, Matrix|ProjectionBlocks $b, int $i, array $init, int $end): array
+    {
         $x0 = $a->data[$i];
         $out0 = [];
         $x1 = $a->data[$i + 1];
@@ -533,8 +554,9 @@ final class DenseTallKernel
         $out6 = [];
         $x7 = $a->data[$i + 7];
         $out7 = [];
-        $rows = $b->data;
-        $m = $b->rows;
+        $rows = $b instanceof Matrix ? $b->data : [];
+        $m = count($init);
+        $stride = $b->rows;
         $width = $a->cols;
         $panel = [];
         for ($p = 0; $p < $end; $p += 3) {
@@ -564,37 +586,47 @@ final class DenseTallKernel
             $panel[] = $x7[$p + 2];
         }
         for ($j = 0; $j < $m; $j += 12) {
-            $w0 = $rows[$j];
+            if ($b instanceof ProjectionBlocks) {
+                $segment = intdiv($j, 48);
+                $rows = $b->blocks[$segment]->data;
+                $slot = $j % 48;
+                $offset = $b->offsets[$segment];
+            } else {
+                $slot = $j % $stride;
+                $offset = intdiv($j, $stride) * $width;
+            }
+            $w0 = $rows[$slot];
             $s0_0 = $s1_0 = $s2_0 = $s3_0 = $s4_0 = $s5_0 = $s6_0 = $s7_0 = $init[$j];
-            $w1 = $rows[$j + 1];
+            $w1 = $rows[$slot + 1];
             $s0_1 = $s1_1 = $s2_1 = $s3_1 = $s4_1 = $s5_1 = $s6_1 = $s7_1 = $init[$j + 1];
-            $w2 = $rows[$j + 2];
+            $w2 = $rows[$slot + 2];
             $s0_2 = $s1_2 = $s2_2 = $s3_2 = $s4_2 = $s5_2 = $s6_2 = $s7_2 = $init[$j + 2];
-            $w3 = $rows[$j + 3];
+            $w3 = $rows[$slot + 3];
             $s0_3 = $s1_3 = $s2_3 = $s3_3 = $s4_3 = $s5_3 = $s6_3 = $s7_3 = $init[$j + 3];
-            $w4 = $rows[$j + 4];
+            $w4 = $rows[$slot + 4];
             $s0_4 = $s1_4 = $s2_4 = $s3_4 = $s4_4 = $s5_4 = $s6_4 = $s7_4 = $init[$j + 4];
-            $w5 = $rows[$j + 5];
+            $w5 = $rows[$slot + 5];
             $s0_5 = $s1_5 = $s2_5 = $s3_5 = $s4_5 = $s5_5 = $s6_5 = $s7_5 = $init[$j + 5];
-            $w6 = $rows[$j + 6];
+            $w6 = $rows[$slot + 6];
             $s0_6 = $s1_6 = $s2_6 = $s3_6 = $s4_6 = $s5_6 = $s6_6 = $s7_6 = $init[$j + 6];
-            $w7 = $rows[$j + 7];
+            $w7 = $rows[$slot + 7];
             $s0_7 = $s1_7 = $s2_7 = $s3_7 = $s4_7 = $s5_7 = $s6_7 = $s7_7 = $init[$j + 7];
-            $w8 = $rows[$j + 8];
+            $w8 = $rows[$slot + 8];
             $s0_8 = $s1_8 = $s2_8 = $s3_8 = $s4_8 = $s5_8 = $s6_8 = $s7_8 = $init[$j + 8];
-            $w9 = $rows[$j + 9];
+            $w9 = $rows[$slot + 9];
             $s0_9 = $s1_9 = $s2_9 = $s3_9 = $s4_9 = $s5_9 = $s6_9 = $s7_9 = $init[$j + 9];
-            $w10 = $rows[$j + 10];
+            $w10 = $rows[$slot + 10];
             $s0_10 = $s1_10 = $s2_10 = $s3_10 = $s4_10 = $s5_10 = $s6_10 = $s7_10 = $init[$j + 10];
-            $w11 = $rows[$j + 11];
+            $w11 = $rows[$slot + 11];
             $s0_11 = $s1_11 = $s2_11 = $s3_11 = $s4_11 = $s5_11 = $s6_11 = $s7_11 = $init[$j + 11];
             for ($k = 0; $k < $end; $k += 3) {
                 $base = $k * 8;
-                $k1 = $k + 1;
-                $k2 = $k + 2;
-                $u0 = $w0[$k];
-                $u1 = $w0[$k1];
-                $u2 = $w0[$k2];
+                $p0 = $k + $offset;
+                $p1 = $p0 + 1;
+                $p2 = $p0 + 2;
+                $u0 = $w0[$p0];
+                $u1 = $w0[$p1];
+                $u2 = $w0[$p2];
                 $v0_0 = $panel[$base];
                 $v0_1 = $panel[$base + 1];
                 $v0_2 = $panel[$base + 2];
@@ -627,9 +659,9 @@ final class DenseTallKernel
                 $v7_1 = $panel[$base + 22];
                 $v7_2 = $panel[$base + 23];
                 $s7_0 = $s7_0 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w1[$k];
-                $u1 = $w1[$k1];
-                $u2 = $w1[$k2];
+                $u0 = $w1[$p0];
+                $u1 = $w1[$p1];
+                $u2 = $w1[$p2];
                 $s0_1 = $s0_1 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_1 = $s1_1 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_1 = $s2_1 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -638,9 +670,9 @@ final class DenseTallKernel
                 $s5_1 = $s5_1 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_1 = $s6_1 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_1 = $s7_1 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w2[$k];
-                $u1 = $w2[$k1];
-                $u2 = $w2[$k2];
+                $u0 = $w2[$p0];
+                $u1 = $w2[$p1];
+                $u2 = $w2[$p2];
                 $s0_2 = $s0_2 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_2 = $s1_2 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_2 = $s2_2 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -649,9 +681,9 @@ final class DenseTallKernel
                 $s5_2 = $s5_2 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_2 = $s6_2 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_2 = $s7_2 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w3[$k];
-                $u1 = $w3[$k1];
-                $u2 = $w3[$k2];
+                $u0 = $w3[$p0];
+                $u1 = $w3[$p1];
+                $u2 = $w3[$p2];
                 $s0_3 = $s0_3 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_3 = $s1_3 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_3 = $s2_3 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -660,9 +692,9 @@ final class DenseTallKernel
                 $s5_3 = $s5_3 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_3 = $s6_3 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_3 = $s7_3 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w4[$k];
-                $u1 = $w4[$k1];
-                $u2 = $w4[$k2];
+                $u0 = $w4[$p0];
+                $u1 = $w4[$p1];
+                $u2 = $w4[$p2];
                 $s0_4 = $s0_4 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_4 = $s1_4 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_4 = $s2_4 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -671,9 +703,9 @@ final class DenseTallKernel
                 $s5_4 = $s5_4 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_4 = $s6_4 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_4 = $s7_4 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w5[$k];
-                $u1 = $w5[$k1];
-                $u2 = $w5[$k2];
+                $u0 = $w5[$p0];
+                $u1 = $w5[$p1];
+                $u2 = $w5[$p2];
                 $s0_5 = $s0_5 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_5 = $s1_5 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_5 = $s2_5 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -682,9 +714,9 @@ final class DenseTallKernel
                 $s5_5 = $s5_5 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_5 = $s6_5 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_5 = $s7_5 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w6[$k];
-                $u1 = $w6[$k1];
-                $u2 = $w6[$k2];
+                $u0 = $w6[$p0];
+                $u1 = $w6[$p1];
+                $u2 = $w6[$p2];
                 $s0_6 = $s0_6 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_6 = $s1_6 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_6 = $s2_6 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -693,9 +725,9 @@ final class DenseTallKernel
                 $s5_6 = $s5_6 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_6 = $s6_6 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_6 = $s7_6 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w7[$k];
-                $u1 = $w7[$k1];
-                $u2 = $w7[$k2];
+                $u0 = $w7[$p0];
+                $u1 = $w7[$p1];
+                $u2 = $w7[$p2];
                 $s0_7 = $s0_7 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_7 = $s1_7 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_7 = $s2_7 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -704,9 +736,9 @@ final class DenseTallKernel
                 $s5_7 = $s5_7 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_7 = $s6_7 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_7 = $s7_7 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w8[$k];
-                $u1 = $w8[$k1];
-                $u2 = $w8[$k2];
+                $u0 = $w8[$p0];
+                $u1 = $w8[$p1];
+                $u2 = $w8[$p2];
                 $s0_8 = $s0_8 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_8 = $s1_8 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_8 = $s2_8 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -715,9 +747,9 @@ final class DenseTallKernel
                 $s5_8 = $s5_8 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_8 = $s6_8 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_8 = $s7_8 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w9[$k];
-                $u1 = $w9[$k1];
-                $u2 = $w9[$k2];
+                $u0 = $w9[$p0];
+                $u1 = $w9[$p1];
+                $u2 = $w9[$p2];
                 $s0_9 = $s0_9 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_9 = $s1_9 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_9 = $s2_9 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -726,9 +758,9 @@ final class DenseTallKernel
                 $s5_9 = $s5_9 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_9 = $s6_9 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_9 = $s7_9 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w10[$k];
-                $u1 = $w10[$k1];
-                $u2 = $w10[$k2];
+                $u0 = $w10[$p0];
+                $u1 = $w10[$p1];
+                $u2 = $w10[$p2];
                 $s0_10 = $s0_10 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_10 = $s1_10 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_10 = $s2_10 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -737,9 +769,9 @@ final class DenseTallKernel
                 $s5_10 = $s5_10 + $v5_0 * $u0 + $v5_1 * $u1 + $v5_2 * $u2;
                 $s6_10 = $s6_10 + $v6_0 * $u0 + $v6_1 * $u1 + $v6_2 * $u2;
                 $s7_10 = $s7_10 + $v7_0 * $u0 + $v7_1 * $u1 + $v7_2 * $u2;
-                $u0 = $w11[$k];
-                $u1 = $w11[$k1];
-                $u2 = $w11[$k2];
+                $u0 = $w11[$p0];
+                $u1 = $w11[$p1];
+                $u2 = $w11[$p2];
                 $s0_11 = $s0_11 + $v0_0 * $u0 + $v0_1 * $u1 + $v0_2 * $u2;
                 $s1_11 = $s1_11 + $v1_0 * $u0 + $v1_1 * $u1 + $v1_2 * $u2;
                 $s2_11 = $s2_11 + $v2_0 * $u0 + $v2_1 * $u1 + $v2_2 * $u2;
@@ -757,7 +789,7 @@ final class DenseTallKernel
                 $v6_0 = $v6_1 = $v6_2 = 0.0;
                 $v7_0 = $v7_1 = $v7_2 = 0.0;
             }
-            for (; $k < $width; ++$k) {
+            for ($p0 = $k + $offset; $k < $width; ++$k, ++$p0) {
                 $v0 = $x0[$k];
                 $v1 = $x1[$k];
                 $v2 = $x2[$k];
@@ -766,7 +798,7 @@ final class DenseTallKernel
                 $v5 = $x5[$k];
                 $v6 = $x6[$k];
                 $v7 = $x7[$k];
-                $w = $w0[$k];
+                $w = $w0[$p0];
                 $s0_0 += $v0 * $w;
                 $s1_0 += $v1 * $w;
                 $s2_0 += $v2 * $w;
@@ -775,7 +807,7 @@ final class DenseTallKernel
                 $s5_0 += $v5 * $w;
                 $s6_0 += $v6 * $w;
                 $s7_0 += $v7 * $w;
-                $w = $w1[$k];
+                $w = $w1[$p0];
                 $s0_1 += $v0 * $w;
                 $s1_1 += $v1 * $w;
                 $s2_1 += $v2 * $w;
@@ -784,7 +816,7 @@ final class DenseTallKernel
                 $s5_1 += $v5 * $w;
                 $s6_1 += $v6 * $w;
                 $s7_1 += $v7 * $w;
-                $w = $w2[$k];
+                $w = $w2[$p0];
                 $s0_2 += $v0 * $w;
                 $s1_2 += $v1 * $w;
                 $s2_2 += $v2 * $w;
@@ -793,7 +825,7 @@ final class DenseTallKernel
                 $s5_2 += $v5 * $w;
                 $s6_2 += $v6 * $w;
                 $s7_2 += $v7 * $w;
-                $w = $w3[$k];
+                $w = $w3[$p0];
                 $s0_3 += $v0 * $w;
                 $s1_3 += $v1 * $w;
                 $s2_3 += $v2 * $w;
@@ -802,7 +834,7 @@ final class DenseTallKernel
                 $s5_3 += $v5 * $w;
                 $s6_3 += $v6 * $w;
                 $s7_3 += $v7 * $w;
-                $w = $w4[$k];
+                $w = $w4[$p0];
                 $s0_4 += $v0 * $w;
                 $s1_4 += $v1 * $w;
                 $s2_4 += $v2 * $w;
@@ -811,7 +843,7 @@ final class DenseTallKernel
                 $s5_4 += $v5 * $w;
                 $s6_4 += $v6 * $w;
                 $s7_4 += $v7 * $w;
-                $w = $w5[$k];
+                $w = $w5[$p0];
                 $s0_5 += $v0 * $w;
                 $s1_5 += $v1 * $w;
                 $s2_5 += $v2 * $w;
@@ -820,7 +852,7 @@ final class DenseTallKernel
                 $s5_5 += $v5 * $w;
                 $s6_5 += $v6 * $w;
                 $s7_5 += $v7 * $w;
-                $w = $w6[$k];
+                $w = $w6[$p0];
                 $s0_6 += $v0 * $w;
                 $s1_6 += $v1 * $w;
                 $s2_6 += $v2 * $w;
@@ -829,7 +861,7 @@ final class DenseTallKernel
                 $s5_6 += $v5 * $w;
                 $s6_6 += $v6 * $w;
                 $s7_6 += $v7 * $w;
-                $w = $w7[$k];
+                $w = $w7[$p0];
                 $s0_7 += $v0 * $w;
                 $s1_7 += $v1 * $w;
                 $s2_7 += $v2 * $w;
@@ -838,7 +870,7 @@ final class DenseTallKernel
                 $s5_7 += $v5 * $w;
                 $s6_7 += $v6 * $w;
                 $s7_7 += $v7 * $w;
-                $w = $w8[$k];
+                $w = $w8[$p0];
                 $s0_8 += $v0 * $w;
                 $s1_8 += $v1 * $w;
                 $s2_8 += $v2 * $w;
@@ -847,7 +879,7 @@ final class DenseTallKernel
                 $s5_8 += $v5 * $w;
                 $s6_8 += $v6 * $w;
                 $s7_8 += $v7 * $w;
-                $w = $w9[$k];
+                $w = $w9[$p0];
                 $s0_9 += $v0 * $w;
                 $s1_9 += $v1 * $w;
                 $s2_9 += $v2 * $w;
@@ -856,7 +888,7 @@ final class DenseTallKernel
                 $s5_9 += $v5 * $w;
                 $s6_9 += $v6 * $w;
                 $s7_9 += $v7 * $w;
-                $w = $w10[$k];
+                $w = $w10[$p0];
                 $s0_10 += $v0 * $w;
                 $s1_10 += $v1 * $w;
                 $s2_10 += $v2 * $w;
@@ -865,7 +897,7 @@ final class DenseTallKernel
                 $s5_10 += $v5 * $w;
                 $s6_10 += $v6 * $w;
                 $s7_10 += $v7 * $w;
-                $w = $w11[$k];
+                $w = $w11[$p0];
                 $s0_11 += $v0 * $w;
                 $s1_11 += $v1 * $w;
                 $s2_11 += $v2 * $w;

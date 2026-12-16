@@ -1,0 +1,23 @@
+string(6) "8.4.28"
+string(1) "1"
+string(0) ""
+string(0) ""
+array(7) {
+  ["enabled"]=>
+  bool(true)
+  ["on"]=>
+  bool(false)
+  ["kind"]=>
+  int(0)
+  ["opt_level"]=>
+  int(0)
+  ["opt_flags"]=>
+  int(0)
+  ["buffer_size"]=>
+  int(134217712)
+  ["buffer_free"]=>
+  int(134213784)
+}
+......
+
+OK: 6 passed, 0 failed, 0 skipped, 46 assertions (80.42s, peak 240.0 MB)

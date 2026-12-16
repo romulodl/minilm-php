@@ -1,0 +1,36 @@
+======================================================================
+php [53374]: 64-bit    Footprint: 260866696 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+237404160 B           0 B           0 B        116    app-specific tag 11
+ 12713984 B           0 B           0 B          2    app-specific tag 12
+  4063232 B           0 B           0 B          1    MALLOC_NANO
+  2490368 B           0 B           0 B          2    MALLOC_MEDIUM
+  1392931 B       16384 B           0 B        278    __DATA
+   819200 B           0 B           0 B          4    MALLOC_SMALL
+   622592 B           0 B           0 B          3    MALLOC_TINY
+   459400 B           0 B           0 B          1    page table
+   199749 B           0 B           0 B         88    __DATA_DIRTY
+   180224 B           0 B           0 B         14    MALLOC metadata
+   127128 B           0 B           0 B        634    unused dyld shared cache area
+    98824 B           0 B           0 B        161    __AUTH
+    98304 B           0 B           0 B          4    stack
+    81920 B           0 B           0 B          5    untagged (VM_ALLOCATE)
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    32768 B     1441792 B           0 B        298    __DATA_CONST
+    16384 B           0 B           0 B          1    os_alloc_once
+    16384 B           0 B           0 B          1    Activity Tracing
+        0 B    10469376 B           0 B        307    __TEXT
+        0 B     2588672 B           0 B          5    __LINKEDIT
+        0 B       98304 B           0 B          3    mapped file
+        0 B           0 B           0 B        295    __AUTH_CONST
+        0 B           0 B           0 B          1    __FONT_DATA
+        ---           ---           ---        ---    ---
+260866696 B    14614528 B           0 B       2228    TOTAL
+
+Auxiliary data:
+    phys_footprint: 260899464 B
+    phys_footprint_peak: 270369416 B
+

@@ -1,0 +1,15 @@
+
+  [25 published similarities, max |error| 4.9e-5]
+.S.......................
+  [encoder weights: 293 MB in PHP arrays, loaded in 0.21s]
+...............................................................
+  [encoder weights as Matrix rows: 306 MB]
+.....
+  [tokenizer: 7,152,843 tokens/s]
+.S..............
+
+SKIP ReferenceEmbeddingsTest::testMatchesReferenceEmbeddings: no reference embeddings (python3 tools/generate-reference-embeddings.py)
+
+SKIP ReferenceFixtureTest::testMatchesHuggingFaceTokenizer: no reference fixture (python3 tools/generate-tokenizer-fixtures.py)
+
+OK: 107 passed, 0 failed, 2 skipped, 57321 assertions (4.94s, peak 560.6 MB)

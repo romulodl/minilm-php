@@ -1,0 +1,9 @@
+Composer could not detect the root package (vinojcardoza/minilm-php) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+
+Fatal error: Uncaught InvalidArgumentException: No converted model in /private/tmp/search4.fmasNA/base/models/all-minilm-l6-v2; run tools/convert-weights.php first in /private/tmp/search4.fmasNA/base/src/Model/ModelLoader.php:74
+Stack trace:
+#0 /private/tmp/search4.fmasNA/base/src/Model/MiniLM.php(68): MinilmPhp\Model\ModelLoader::load('/private/tmp/se...')
+#1 /private/tmp/search4.fmasNA/base/tools/accuracy-report.php(29): MinilmPhp\Model\MiniLM::load('/private/tmp/se...')
+#2 {main}
+  thrown in /private/tmp/search4.fmasNA/base/src/Model/ModelLoader.php on line 74
+Script php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/accuracy-report.php handling the accuracy event returned with error code 255

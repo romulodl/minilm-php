@@ -178,6 +178,59 @@ final class OperationsTest extends TestCase
         }
     }
 
+    public function testDenseStreamsMatchLogicalRowsBitForBit(): void
+    {
+        // Two stream boundaries, all triple remainders and a single query.
+        foreach ([129, 130, 131] as $k) {
+            $rows = $this->random(144, $k)->data;
+            $bias = $this->random(1, 144)->row(0);
+            $large = 9007199254740992.0;
+            $rows[48] = array_fill(0, $k, 0.0);
+            [$rows[48][0], $rows[48][1], $rows[48][2]] = [1.0, -$large, 3.0];
+            $bias[48] = $large;
+            $rows[143] = array_fill(0, $k, -0.0);
+            $bias[143] = -0.0;
+            $streams = [];
+            for ($s = 0; $s < 48; ++$s) {
+                $streams[] = array_merge($rows[$s], $rows[$s + 48], $rows[$s + 96]);
+            }
+            $weight = new Matrix($streams, 48, 3 * $k);
+            foreach ([1, 2, 3, 4, 6, 8, 9, 17] as $n) {
+                $x = $this->random($n, $k)->data;
+                $x[0] = array_fill(0, $k, 1.0);
+                $a = new Matrix($x, $n, $k);
+                $expected = self::naiveMatmulTransposed($a, new Matrix($rows, 144, $k), $bias);
+                $actual = DenseKernel::multiply($a, $weight, $bias);
+                $this->assertSame([$n, 144], $actual->shape());
+                $this->assertSame(pack('e*', 3.0, -0.0), pack('e*', $actual->get(0, 48), $actual->get(0, 143)));
+                foreach ($expected as $i => $row) {
+                    $this->assertSame(pack('e*', ...$row), pack('e*', ...$actual->row($i)), "n=$n k=$k i=$i");
+                }
+            }
+        }
+    }
+
+    public function testDenseSoftmaxConsumerUsesOneOrderedDenominator(): void
+    {
+        foreach ([64, 65, 66, 67, 79, 128, 256] as $n) {
+            $data = $this->random($n, $n)->data;
+            $data[0] = array_fill(0, $n, -0.0);
+            $data[1][$n - 1] = 10000.0;
+            $data[2][0] = 10000.0;
+            $data[2][$n - 1] = 9999.5;
+            $scores = new Matrix($data, $n, $n);
+            $values = $this->random(32, $n);
+            $scale = 1.0 / sqrt(32);
+            $p = Operations::softmaxRows(Operations::scale($scores, $scale));
+            $expected = Operations::matmulTransposed($p, $values);
+            $actual = DenseKernel::context($scores, $values, $scale);
+            foreach ($expected->data as $i => $row) {
+                $this->assertSame(pack('e*', ...$row), pack('e*', ...$actual->row($i)), "n=$n i=$i");
+            }
+            $this->assertSame($data, $scores->data);
+        }
+    }
+
     public function testMatmulMatchesNaive(): void
     {
         $a = $this->random(6, 10);

@@ -1,0 +1,2 @@
+  PID    RSS COMMAND
+54019 237296 php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M bin/minilm-embed --workers 6

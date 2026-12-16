@@ -1,0 +1,488 @@
+======================================================================
+php [54053]: 64-bit    Footprint: 241107544 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+148045824 B           0 B           0 B         72    app-specific tag 11
+  1032192 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   360448 B           0 B           0 B          4    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   196608 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   163840 B           0 B           0 B          2    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    65536 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+151028312 B           0 B           0 B        188    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54059]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54059], php [54050]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3719168 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 89948160 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 241140312 B
+    phys_footprint_peak: 252232280 B
+
+======================================================================
+php [54056]: 64-bit    Footprint: 240960088 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+148062208 B           0 B           0 B         72    app-specific tag 11
+  1015808 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   409600 B           0 B           0 B          5    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   196608 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   147456 B           0 B           0 B          3    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    49152 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+151044696 B           0 B           0 B        190    TOTAL
+
+Shared with php [54054], php [54055], php [54057], php [54058], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054], php [54055], php [54057], php [54058], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3555328 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 89784320 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 240992856 B
+    phys_footprint_peak: 252068440 B
+
+======================================================================
+php [54050]: 64-bit    Footprint: 240173680 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 77070336 B           0 B           0 B         37    app-specific tag 11
+  4046848 B           0 B           0 B          1    MALLOC_NANO
+  2277376 B           0 B           0 B          2    MALLOC_MEDIUM
+  1360163 B       16384 B           0 B         44    __DATA
+   737280 B           0 B           0 B          2    MALLOC_SMALL
+   622592 B           0 B           0 B          3    MALLOC_TINY
+   442992 B           0 B           0 B          1    page table
+   199749 B           0 B           0 B         39    __DATA_DIRTY
+   180224 B           0 B           0 B         14    MALLOC metadata
+   127128 B           0 B           0 B         39    unused dyld shared cache area
+    98824 B           0 B           0 B         16    __AUTH
+    98304 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    16384 B           0 B           0 B          1    os_alloc_once
+    16384 B           0 B           0 B          1    Activity Tracing
+        0 B       81920 B           0 B          1    mapped file
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 87343728 B       98304 B           0 B        210    TOTAL
+
+Shared with php [54057], php [54054]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 55263232 B           0 B           0 B         27    app-specific tag 11
+        ---           ---           ---        ---    ---
+ 55263232 B           0 B           0 B         27    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+ 11255808 B           0 B           0 B          2    app-specific tag 12
+    81920 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B       16384 B           0 B          2    mapped file
+        ---           ---           ---        ---    ---
+ 97566720 B    14532608 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 240206448 B
+    phys_footprint_peak: 243204720 B
+
+======================================================================
+php [54055]: 64-bit    Footprint: 239239768 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+145948672 B           0 B           0 B         71    app-specific tag 11
+   999424 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   393216 B           0 B           0 B          6    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   196608 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   147456 B           0 B           0 B          3    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    65536 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+148914776 B           0 B           0 B        190    TOTAL
+
+Shared with php [54054], php [54056], php [54057], php [54058], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054], php [54056], php [54057], php [54058], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3964928 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 90193920 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 239272536 B
+    phys_footprint_peak: 252265048 B
+
+======================================================================
+php [54059]: 64-bit    Footprint: 238830168 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+145932288 B           0 B           0 B         71    app-specific tag 11
+  1032192 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   393216 B           0 B           0 B          3    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   196608 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   147456 B           0 B           0 B          3    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    49152 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+148914776 B           0 B           0 B        187    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+    16384 B           0 B           0 B          1    MALLOC_TINY
+        ---           ---           ---        ---    ---
+    16384 B           0 B           0 B          1    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3538944 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 89767936 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 238862936 B
+    phys_footprint_peak: 251953752 B
+
+======================================================================
+php [54058]: 64-bit    Footprint: 236241496 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+142852096 B           0 B           0 B         70    app-specific tag 11
+  1015808 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   360448 B           0 B           0 B          4    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   196608 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   147456 B           0 B           0 B          3    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    81920 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+145818200 B           0 B           0 B        187    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  4063232 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 90292224 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 236274264 B
+    phys_footprint_peak: 251937368 B
+
+======================================================================
+php [54054]: 64-bit    Footprint: 230654552 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 82493440 B           0 B           0 B         40    app-specific tag 11
+   999424 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   360448 B           0 B           0 B          5    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   163840 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   147456 B           0 B           0 B          3    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    65536 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 85394008 B           0 B           0 B        158    TOTAL
+
+Shared with php [54055], php [54056], php [54057], php [54058], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   163840 B           0 B           0 B          4    TOTAL
+
+Shared with php [54059]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+    16384 B           0 B           0 B          1    MALLOC_TINY
+        ---           ---           ---        ---    ---
+    16384 B           0 B           0 B          1    TOTAL
+
+Shared with php [54057], php [54050]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 54984704 B           0 B           0 B         27    app-specific tag 11
+        ---           ---           ---        ---    ---
+ 54984704 B           0 B           0 B         27    TOTAL
+
+Shared with php [54055], php [54056], php [54057], php [54058], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3883008 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 90112000 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 230687320 B
+    phys_footprint_peak: 232981080 B
+
+======================================================================
+php [54057]: 64-bit    Footprint: 228328024 B (16384 bytes per page)
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 80396288 B           0 B           0 B         39    app-specific tag 11
+  1114112 B           0 B           0 B          1    MALLOC_NANO
+   426584 B           0 B           0 B          1    page table
+   376832 B           0 B           0 B          4    MALLOC_TINY
+   315711 B           0 B           0 B         39    __DATA
+   163840 B           0 B           0 B          1    MALLOC_MEDIUM
+   163840 B           0 B           0 B         13    MALLOC metadata
+   163840 B           0 B           0 B          2    MALLOC_SMALL
+   138382 B           0 B           0 B         26    __DATA_DIRTY
+    65536 B           0 B           0 B          4    stack
+    49144 B           0 B           0 B          2    __TPRO_CONST
+    45731 B           0 B           0 B         18    unused dyld shared cache area
+    16384 B           0 B           0 B          1    os_alloc_once
+     8088 B           0 B           0 B          1    __AUTH
+        0 B           0 B           0 B          1    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 83444312 B           0 B           0 B        155    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54058], php [54059], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+   131072 B           0 B           0 B          1    MALLOC_MEDIUM
+    16384 B           0 B           0 B          1    MALLOC metadata
+        0 B           0 B           0 B          2    stack
+        ---           ---           ---        ---    ---
+   147456 B           0 B           0 B          4    TOTAL
+
+Shared with php [54054], php [54050]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 54984704 B           0 B           0 B         27    app-specific tag 11
+        ---           ---           ---        ---    ---
+ 54984704 B           0 B           0 B         27    TOTAL
+
+Shared with php [54054], php [54055], php [54056], php [54058], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+ 86163456 B           0 B           0 B         43    app-specific tag 11
+  3538944 B           0 B           0 B          2    app-specific tag 12
+    32768 B     1441792 B           0 B         24    __DATA_CONST
+    32768 B           0 B           0 B         16    __DATA
+        0 B    10485760 B           0 B         24    __TEXT
+        0 B     2588672 B           0 B         24    __LINKEDIT
+        0 B           0 B           0 B          2    mapped file
+        0 B           0 B           0 B          4    untagged (VM_ALLOCATE)
+        ---           ---           ---        ---    ---
+ 89767936 B    14516224 B           0 B        139    TOTAL
+
+Auxiliary data:
+    phys_footprint: 228360792 B
+    phys_footprint_peak: 231621208 B
+
+======================================================================
+Shared Cache 32E86D52-632D-3AF0-A485-E33C040789A0
+======================================================================
+
+Shared with php [54054], php [54055], php [54056], php [54057], php [54058], php [54059], php [54050], php [54053]:
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+        0 B           0 B           0 B       1265    __AUTH
+        0 B           0 B           0 B        483    __DATA_DIRTY
+        0 B           0 B           0 B       1891    __DATA
+        0 B           0 B           0 B       2360    __AUTH_CONST
+        0 B           0 B           0 B       2360    __DATA_CONST
+        0 B           0 B           0 B       2432    __TEXT
+        0 B           0 B           0 B       4907    unused dyld shared cache area
+        0 B           0 B           0 B         16    __LINKEDIT
+        0 B           0 B           0 B          8    __FONT_DATA
+        ---           ---           ---        ---    ---
+        0 B           0 B           0 B      15722    TOTAL
+
+======================================================================
+Summary Footprint: 1156567768 B
+======================================================================
+
+      Dirty         Clean   Reclaimable    Regions    Category
+        ---           ---           ---        ---    ---
+1112227840 B           0 B           0 B        897    app-specific tag 11
+ 12910592 B           0 B           0 B         16    app-specific tag 12
+ 11255808 B           0 B           0 B          8    MALLOC_NANO
+  3735552 B           0 B           0 B         16    MALLOC_MEDIUM
+  3602908 B       16384 B           0 B       2224    __DATA
+  3429080 B           0 B           0 B          8    page table
+  3293184 B           0 B           0 B         36    MALLOC_TINY
+  1802240 B           0 B           0 B         21    MALLOC_SMALL
+  1343488 B           0 B           0 B        112    MALLOC metadata
+  1168423 B           0 B           0 B        704    __DATA_DIRTY
+   540672 B           0 B           0 B         46    stack
+   447245 B           0 B           0 B       5072    unused dyld shared cache area
+   393152 B           0 B           0 B         16    __TPRO_CONST
+   155440 B           0 B           0 B       1288    __AUTH
+   131072 B           0 B           0 B          8    os_alloc_once
+    81920 B           0 B           0 B         40    untagged (VM_ALLOCATE)
+    32768 B     1441792 B           0 B       2384    __DATA_CONST
+    16384 B           0 B           0 B          1    Activity Tracing
+        0 B    10485760 B           0 B       2456    __TEXT
+        0 B     2588672 B           0 B         40    __LINKEDIT
+        0 B       98304 B           0 B         17    mapped file
+        0 B           0 B           0 B       2360    __AUTH_CONST
+        0 B           0 B           0 B          8    __FONT_DATA
+        ---           ---           ---        ---    ---
+1156567768 B    14630912 B           0 B      17794    TOTAL
+
+

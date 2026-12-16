@@ -1,0 +1,52 @@
+Array
+(
+    [opcache_enabled] => 1
+    [file_cache] => /private/tmp/minilm5.Ewh7cNzK/c84off
+    [cache_full] => 
+    [restart_pending] => 
+    [restart_in_progress] => 
+    [memory_usage] => Array
+        (
+            [used_memory] => 9325376
+            [free_memory] => 124892352
+            [wasted_memory] => 0
+            [current_wasted_percentage] => 0
+        )
+
+    [interned_strings_usage] => Array
+        (
+            [buffer_size] => 8388608
+            [used_memory] => 2735416
+            [free_memory] => 5653192
+            [number_of_strings] => 13184
+        )
+
+    [opcache_statistics] => Array
+        (
+            [num_cached_scripts] => 5
+            [num_cached_keys] => 6
+            [max_cached_keys] => 16229
+            [hits] => 0
+            [start_time] => 1797439016
+            [last_restart_time] => 0
+            [oom_restarts] => 0
+            [hash_restarts] => 0
+            [manual_restarts] => 0
+            [misses] => 5
+            [blacklist_misses] => 0
+            [blacklist_miss_ratio] => 0
+            [opcache_hit_rate] => 0
+        )
+
+    [jit] => Array
+        (
+            [enabled] => 1
+            [on] => 
+            [kind] => 0
+            [opt_level] => 0
+            [opt_flags] => 0
+            [buffer_size] => 134217712
+            [buffer_free] => 134213784
+        )
+
+)
