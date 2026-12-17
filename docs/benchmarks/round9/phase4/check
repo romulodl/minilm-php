@@ -1,6 +1,0 @@
-models/all-minilm-l6-v2/weights.bin: OK
-tools/benchmark-inference.php: OK
-tools/generate-dense.php: OK
-src/Tensor/DenseKernel.php: OK
-src/Tensor/DenseTallKernel.php: OK
-src/Tensor/DenseAttentionKernel.php: OK

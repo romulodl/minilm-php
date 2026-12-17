@@ -1,8 +1,0 @@
-string(6) "8.4.28"
-string(1) "1"
-string(7) "tracing"
-string(12) "/nonexistent"
-NULL
-......
-
-OK: 6 passed, 0 failed, 0 skipped, 46 assertions (9.78s, peak 240.0 MB)

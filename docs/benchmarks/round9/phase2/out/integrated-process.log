@@ -1,6 +1,0 @@
-interrupt 1 [b'57413', b'57414'] b'minilm-embed: Interrupted by signal 2\n'
-terminate 1 [b'57454', b'57455'] b'minilm-embed: Interrupted by signal 15\n'
-kill-child 1 [b'57465', b'57466'] b'minilm-embed: line 1: worker failed\n'
-broken-pipe 1 [b'57476', b'57477'] b'minilm-embed: line 1: write failed\n'
-input accepted with stdout stalled 106496
-backpressure 1 [b'57487', b'57488'] b'minilm-embed: Interrupted by signal 15\n'

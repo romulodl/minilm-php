@@ -1,1 +1,0 @@
-mkdir recovered && cp -pR /private/tmp/minilm5.Ewh7cNzK/snapshot/. recovered/
