@@ -45,13 +45,16 @@ function measure(string $src): array
         ],
     ];
     $scores = [];
+    $pairTimes = [];
     $start = hrtime(true);
     foreach ($pairs as [$a, $b]) {
+        $pairStart = hrtime(true);
         $scores[] = $similarity->compare($a, $b);
+        $pairTimes[] = (hrtime(true) - $pairStart) / 1e6;
     }
     $compare = (hrtime(true) - $start) / 1e6;
 
-    return compact('load', 'compare', 'scores');
+    return compact('load', 'compare', 'scores', 'pairTimes');
 }
 
 if (($argv[1] ?? '') === '--worker') {
@@ -73,12 +76,6 @@ function run(string $src): array
         throw new RuntimeException('Benchmark worker failed.');
     }
     return json_decode($output, true, flags: JSON_THROW_ON_ERROR);
-}
-
-function medianOfThree(array $values): float
-{
-    sort($values, SORT_NUMERIC);
-    return $values[1];
 }
 
 putenv('XDEBUG_MODE=off');
@@ -114,7 +111,11 @@ $versions = ['base' => $tmp . '/src'] + $versions;
 printf("Base: %s | Current: working directory\n", $revision);
 
 printf("PHP %s | %s %s | tracing JIT 128M | 10 uncached pairs | ms\n", PHP_VERSION, PHP_OS_FAMILY, php_uname('m'));
-$results = [];
+printf("Run Version %9s", 'Load');
+for ($i = 1; $i <= 10; ++$i) {
+    printf(" %8s", "Pair $i");
+}
+echo "  All pairs\n";
 for ($round = 1; $round <= 3; ++$round) {
     foreach ($round === 2 ? array_reverse($versions) : $versions as $name => $src) {
         $sample = run($src);
@@ -124,13 +125,10 @@ for ($round = 1; $round <= 3; ++$round) {
                 throw new RuntimeException("Similarity mismatch for pair $i");
             }
         }
-        $results[$name][] = $sample;
-        printf("%d %-7s load %8.2f  compare %8.2f\n", $round, $name, $sample['load'], $sample['compare']);
+        printf("%3d %-7s %8.2f", $round, $name, $sample['load']);
+        foreach ($sample['pairTimes'] as $time) {
+            printf(" %8.2f", $time);
+        }
+        printf(" %10.2f\n", $sample['compare']);
     }
 }
-foreach ($results as $name => $samples) {
-    $load = medianOfThree(array_column($samples, 'load'));
-    $times[$name] = medianOfThree(array_column($samples, 'compare'));
-    printf("Median %-7s load %8.2f  compare %8.2f\n", $name, $load, $times[$name]);
-}
-printf("Comparison speedup: %.2fx\n", $times['base'] / $times['current']);

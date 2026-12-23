@@ -187,8 +187,9 @@ available locally. To choose another trusted revision, run
 
 Both versions use the current checkout's weights and Composer's PHP binary.
 The runner checks that tracing JIT is active and compares all 10 scores
-within 0.000001. Each version runs in three fresh PHP processes. The median
-comparison time includes first-call JIT compilation but excludes model loading.
+within 0.000001. Each version runs in three fresh PHP processes. Each run reports model loading, each pair and the total for all pairs in
+milliseconds. The pair timings include first-call JIT compilation but exclude
+model loading.
 The 10 fixed pairs use 20 distinct everyday questions and statements of
 varying lengths, including paraphrases and unrelated topics. This measures
 uncached comparisons, not repeated cache hits or long documents.
