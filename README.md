@@ -178,16 +178,26 @@ composer benchmark-similarity # time 10 uncached similarity comparisons
 
 ### Compare similarity performance
 
-After converting the model weights, run both versions on the same machine.
-Run `composer benchmark-similarity` to measure `95b7c08` first, then `HEAD`.
-To select two trusted local Git revisions, run
-`composer benchmark-similarity -- origin/main HEAD`. The runner uses Git and
-PHP's Phar extension to export both source snapshots to a temporary directory
-and removes it on exit. Uncommitted source changes are excluded.
+Run this from the repository root on the branch you want to test. Use a
+full Git clone, not a source ZIP or a Composer package. The default run
+measures `95b7c08` first, then the checked-out commit (`HEAD`). Both commits
+must be available locally. Uncommitted source changes are excluded.
 
-Both versions use the current checkout's weights and Composer's PHP binary.
-CLI OPcache stays enabled in all modes. Tracing JIT is the default.
-To choose a mode, use one of these commands:
+You need Git, Composer and PHP CLI with the project's required extensions,
+Phar, OPcache and `proc_open`. The function and tracing modes also need a
+JIT-capable PHP build. For a fresh checkout:
+
+```bash
+composer install
+composer download-model
+composer convert-weights
+git rev-parse --short HEAD
+composer benchmark-similarity
+```
+
+Skip the download and conversion if you already have converted weights in
+`models/all-minilm-l6-v2/`. The default command runs **tracing JIT only**.
+To test all three modes, run these commands separately:
 
 ```bash
 composer benchmark-similarity -- --jit=disable
@@ -195,21 +205,30 @@ composer benchmark-similarity -- --jit=function
 composer benchmark-similarity -- --jit=tracing
 ```
 
-You can append two revisions after the option. Each worker verifies the
-requested mode before timing 10 calls to `Similarity::compare()`. The runner
-checks all scores against the first run within 0.000001. The runner completes seven fresh PHP processes for the first
-revision before starting seven for the second. It prints each pair's timing
-and reports the median, minimum and maximum for model loading and the
-10-pair total in milliseconds. To check for order effects, repeat with the
-revisions reversed. Pair timings include any first-call JIT compilation but exclude
-model loading.
-The 10 fixed pairs use 20 distinct everyday questions and statements of
-varying lengths, including paraphrases and unrelated topics. This measures
-uncached comparisons, not repeated cache hits or long documents.
+CLI OPcache stays enabled even with JIT disabled. Each worker verifies the
+requested mode. Check the PHP version and mode in the output header. To
+select a specific PHP executable or avoid Composer's process timeout, run
+the script directly, for example:
 
-Share the full output, CPU model and both Git revisions. To select a specific
-PHP binary, run `php tools/benchmark-similarity.php` with
-the desired executable instead of Composer.
+```bash
+php8.5 tools/benchmark-similarity.php --jit=disable
+```
+
+To choose two trusted local revisions, append them in execution order:
+`composer benchmark-similarity -- --jit=tracing origin/main HEAD`.
+The runner exports both snapshots with Git and Phar to a temporary directory
+and removes it on exit. Both use the same PHP executable and model weights.
+
+Each revision runs seven times in fresh PHP processes before the next starts.
+Each run calls `Similarity::compare()` on 10 fixed pairs of everyday questions
+and statements. All 20 texts are distinct, so there are no embedding cache
+hits. The runner checks each score against the first run within 0.000001.
+
+The output shows each pair's time and the median, minimum and maximum for
+model loading and the 10-pair total, in milliseconds. The total excludes
+model loading but includes any first-call JIT compilation. Share the full
+output, CPU model and both commit IDs. To check for order effects, repeat
+with the revisions reversed.
 
 Optional reference data (development only, needs Python once):
 
