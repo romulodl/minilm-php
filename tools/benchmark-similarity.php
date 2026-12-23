@@ -79,9 +79,8 @@ function run(string $src): array
 }
 
 putenv('XDEBUG_MODE=off');
-$versions = ['current' => dirname(__DIR__) . '/src'];
-// Export only the baseline source, without touching the working tree or index.
-$revision = $argv[1] ?? '95b7c08eb8c676bae7af9dc18de61f9115ab0d91';
+const RUNS = 7;
+$revisions = [$argv[1] ?? '95b7c08eb8c676bae7af9dc18de61f9115ab0d91', $argv[2] ?? 'HEAD'];
 $tmp = sys_get_temp_dir() . '/minilm-' . bin2hex(random_bytes(12));
 if (!mkdir($tmp, 0700)) {
     exit(1);
@@ -98,37 +97,48 @@ register_shutdown_function(static function () use ($tmp): void {
     rmdir($tmp);
 });
 
-$archive = $tmp . '/base.tar';
-$git = proc_open([
-    'git', 'archive', '--format=tar', '--output=' . $archive, '--', $revision, 'src',
-], [2 => STDERR], $pipes, dirname(__DIR__));
-if (proc_close($git) !== 0) {
-    fwrite(STDERR, "Cannot export $revision. Make sure the commit is available locally.\n");
-    exit(1);
+// Export both snapshots before timing either one.
+foreach ($revisions as $index => $revision) {
+    $dir = $tmp . '/' . $index;
+    $archive = $dir . '.tar';
+    $git = proc_open([
+        'git', 'archive', '--format=tar', '--output=' . $archive, '--', $revision, 'src',
+    ], [2 => STDERR], $pipes, dirname(__DIR__));
+    if (proc_close($git) !== 0) {
+        fwrite(STDERR, "Cannot export $revision. Make sure the commit is available locally.\n");
+        exit(1);
+    }
+    (new PharData($archive))->extractTo($dir);
 }
-(new PharData($archive))->extractTo($tmp);
-$versions = ['base' => $tmp . '/src'] + $versions;
-printf("Base: %s | Current: working directory\n", $revision);
 
 printf("PHP %s | %s %s | tracing JIT 128M | 10 uncached pairs | ms\n", PHP_VERSION, PHP_OS_FAMILY, php_uname('m'));
-printf("Run Version %9s", 'Load');
-for ($i = 1; $i <= 10; ++$i) {
-    printf(" %8s", "Pair $i");
-}
-echo "  All pairs\n";
-for ($round = 1; $round <= 3; ++$round) {
-    foreach ($round === 2 ? array_reverse($versions) : $versions as $name => $src) {
-        $sample = run($src);
+foreach ($revisions as $index => $revision) {
+    printf("\n%s\nRun %8s", $revision, 'Load');
+    for ($i = 1; $i <= 10; ++$i) {
+        printf(" %8s", "Pair $i");
+    }
+    echo "  All pairs\n";
+    $samples = [];
+    for ($round = 1; $round <= RUNS; ++$round) {
+        $sample = run($tmp . '/' . $index . '/src');
         $reference ??= $sample['scores'];
         foreach ($sample['scores'] as $i => $score) {
             if (!is_finite($score) || abs($reference[$i] - $score) > 1e-6) {
-                throw new RuntimeException("Similarity mismatch for pair $i");
+                throw new RuntimeException('Similarity mismatch for pair ' . ($i + 1));
             }
         }
-        printf("%3d %-7s %8.2f", $round, $name, $sample['load']);
+        $samples[] = $sample;
+        printf("%3d %8.2f", $round, $sample['load']);
         foreach ($sample['pairTimes'] as $time) {
             printf(" %8.2f", $time);
         }
         printf(" %10.2f\n", $sample['compare']);
+    }
+
+    foreach (['load' => 'Load', 'compare' => 'All pairs'] as $key => $label) {
+        $values = array_column($samples, $key);
+        sort($values, SORT_NUMERIC);
+        printf("%-9s median %8.2f  min %8.2f  max %8.2f ms\n",
+            $label, $values[intdiv(RUNS, 2)], $values[0], $values[RUNS - 1]);
     }
 }

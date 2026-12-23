@@ -179,16 +179,19 @@ composer benchmark-similarity # time 10 uncached similarity comparisons
 ### Compare similarity performance
 
 After converting the model weights, run both versions on the same machine.
-Run `composer benchmark-similarity` to compare the current source against
-`95b7c08`. The runner uses Git and PHP's Phar extension to export the baseline
-source to a temporary directory and removes it on exit. The commit must be
-available locally. To choose another trusted revision, run
-`composer benchmark-similarity -- HEAD~1`.
+Run `composer benchmark-similarity` to measure `95b7c08` first, then `HEAD`.
+To select two trusted local Git revisions, run
+`composer benchmark-similarity -- origin/main HEAD`. The runner uses Git and
+PHP's Phar extension to export both source snapshots to a temporary directory
+and removes it on exit. Uncommitted source changes are excluded.
 
 Both versions use the current checkout's weights and Composer's PHP binary.
 The runner checks that tracing JIT is active and compares all 10 scores
-within 0.000001. Each version runs in three fresh PHP processes. Each run reports model loading, each pair and the total for all pairs in
-milliseconds. The pair timings include first-call JIT compilation but exclude
+within 0.000001. The runner completes seven fresh PHP processes for the first
+revision before starting seven for the second. It prints each pair's timing
+and reports the median, minimum and maximum for model loading and the
+10-pair total in milliseconds. To check for order effects, repeat with the
+revisions reversed. The pair timings include first-call JIT compilation but exclude
 model loading.
 The 10 fixed pairs use 20 distinct everyday questions and statements of
 varying lengths, including paraphrases and unrelated topics. This measures
