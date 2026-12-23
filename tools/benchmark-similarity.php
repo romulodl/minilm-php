@@ -49,7 +49,8 @@ function run(string $src): array
 {
     $process = proc_open([
         PHP_BINARY, '-d', 'memory_limit=1G', '-d', 'opcache.enable=1',
-        '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=tracing',
+        // Allow OPcache to compile the freshly exported baseline immediately.
+        '-d', 'opcache.file_update_protection=0', '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=tracing',
         '-d', 'opcache.jit_buffer_size=128M', __FILE__, '--worker', $src,
     ], [1 => ['pipe', 'w'], 2 => STDERR], $pipes);
     $output = stream_get_contents($pipes[1]);
@@ -68,14 +69,35 @@ function medianOfThree(array $values): float
 
 putenv('XDEBUG_MODE=off');
 $versions = ['current' => dirname(__DIR__) . '/src'];
-if (isset($argv[1])) {
-    $base = realpath($argv[1] . '/src');
-    if (!$base || !is_file($base . '/Model/MiniLM.php') || $base === $versions['current']) {
-        fwrite(STDERR, "Pass a separate MiniLM checkout as the baseline.\n");
-        exit(1);
-    }
-    $versions = ['base' => $base] + $versions;
+// Export only the baseline source, without touching the working tree or index.
+$revision = $argv[1] ?? '95b7c08eb8c676bae7af9dc18de61f9115ab0d91';
+$tmp = sys_get_temp_dir() . '/minilm-' . bin2hex(random_bytes(12));
+if (!mkdir($tmp, 0700)) {
+    exit(1);
 }
+register_shutdown_function(static function () use ($tmp): void {
+    $files = new RecursiveDirectoryIterator($tmp, FilesystemIterator::SKIP_DOTS);
+    foreach (new RecursiveIteratorIterator($files, RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+        if ($file->isDir() && !$file->isLink()) {
+            rmdir($file->getPathname());
+        } else {
+            unlink($file->getPathname());
+        }
+    }
+    rmdir($tmp);
+});
+
+$archive = $tmp . '/base.tar';
+$git = proc_open([
+    'git', 'archive', '--format=tar', '--output=' . $archive, '--', $revision, 'src',
+], [2 => STDERR], $pipes, dirname(__DIR__));
+if (proc_close($git) !== 0) {
+    fwrite(STDERR, "Cannot export $revision. Make sure the commit is available locally.\n");
+    exit(1);
+}
+(new PharData($archive))->extractTo($tmp);
+$versions = ['base' => $tmp . '/src'] + $versions;
+printf("Base: %s | Current: working directory\n", $revision);
 
 printf("PHP %s | %s %s | tracing JIT 128M | 10 uncached pairs | ms\n", PHP_VERSION, PHP_OS_FAMILY, php_uname('m'));
 $results = [];
@@ -97,6 +119,4 @@ foreach ($results as $name => $samples) {
     $times[$name] = medianOfThree(array_column($samples, 'compare'));
     printf("Median %-7s load %8.2f  compare %8.2f\n", $name, $load, $times[$name]);
 }
-if (isset($times['base'])) {
-    printf("Comparison speedup: %.2fx\n", $times['base'] / $times['current']);
-}
+printf("Comparison speedup: %.2fx\n", $times['base'] / $times['current']);

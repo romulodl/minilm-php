@@ -179,13 +179,11 @@ composer benchmark-similarity # time 10 uncached similarity comparisons
 ### Compare similarity performance
 
 After converting the model weights, run both versions on the same machine.
-For this PR, use its base commit as a separate checkout:
-
-```bash
-git worktree add --detach ../minilm-base 95b7c08
-composer benchmark-similarity -- ../minilm-base
-git worktree remove ../minilm-base
-```
+Run `composer benchmark-similarity` to compare the current source against
+`95b7c08`. The runner uses Git and PHP's Phar extension to export the baseline
+source to a temporary directory and removes it on exit. The commit must be
+available locally. To choose another trusted revision, run
+`composer benchmark-similarity -- HEAD~1`.
 
 Both versions use the current checkout's weights and Composer's PHP binary.
 The runner checks that tracing JIT is active and compares all 10 scores
@@ -195,7 +193,7 @@ The 20 short texts differ by sentence and numeric suffix. This measures
 uncached short inputs, not repeated cache hits or long documents.
 
 Share the full output, CPU model and both Git revisions. To select a specific
-PHP binary, run `php tools/benchmark-similarity.php ../minilm-base` with
+PHP binary, run `php tools/benchmark-similarity.php` with
 the desired executable instead of Composer.
 
 Optional reference data (development only, needs Python once):
