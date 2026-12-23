@@ -7,7 +7,7 @@ use MinilmPhp\Tasks\Embeddings;
 use MinilmPhp\Tasks\Similarity;
 
 // Load only the selected checkout. Both versions use the same converted weights.
-function measure(string $src): array
+function measure(string $src, string $mode): array
 {
     spl_autoload_register(static function (string $class) use ($src): void {
         if (str_starts_with($class, 'MinilmPhp\\')) {
@@ -15,9 +15,18 @@ function measure(string $src): array
         }
     });
 
-    $jit = function_exists('opcache_get_status') ? opcache_get_status(false)['jit'] ?? [] : [];
-    if (empty($jit['on']) || $jit['kind'] !== 5) {
-        throw new RuntimeException('Tracing JIT is not active. Check OPcache and disable conflicting extensions.');
+    $status = function_exists('opcache_get_status') ? opcache_get_status(false) : false;
+    if (empty($status['opcache_enabled'])) {
+        throw new RuntimeException('CLI OPcache is required for all benchmark modes.');
+    }
+    $jit = $status['jit'] ?? [];
+    $actual = empty($jit['on']) ? 'disable' : match ($jit['kind']) {
+        0 => 'function',
+        5 => 'tracing',
+        default => 'unknown',
+    };
+    if ($actual !== $mode) {
+        throw new RuntimeException("Requested JIT mode $mode, got $actual. Check PHP extensions and JIT support.");
     }
 
     $start = hrtime(true);
@@ -58,17 +67,17 @@ function measure(string $src): array
 }
 
 if (($argv[1] ?? '') === '--worker') {
-    echo json_encode(measure($argv[2]), JSON_THROW_ON_ERROR);
+    echo json_encode(measure($argv[2], $argv[3]), JSON_THROW_ON_ERROR);
     exit;
 }
 
-function run(string $src): array
+function run(string $src, string $mode): array
 {
     $process = proc_open([
         PHP_BINARY, '-d', 'memory_limit=1G', '-d', 'opcache.enable=1',
         // Allow OPcache to compile the freshly exported baseline immediately.
-        '-d', 'opcache.file_update_protection=0', '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=tracing',
-        '-d', 'opcache.jit_buffer_size=128M', __FILE__, '--worker', $src,
+        '-d', 'opcache.file_update_protection=0', '-d', 'opcache.enable_cli=1', '-d', "opcache.jit=$mode",
+        '-d', 'opcache.jit_buffer_size=128M', __FILE__, '--worker', $src, $mode,
     ], [1 => ['pipe', 'w'], 2 => STDERR], $pipes);
     $output = stream_get_contents($pipes[1]);
     fclose($pipes[1]);
@@ -80,7 +89,24 @@ function run(string $src): array
 
 putenv('XDEBUG_MODE=off');
 const RUNS = 7;
-$revisions = [$argv[1] ?? '95b7c08eb8c676bae7af9dc18de61f9115ab0d91', $argv[2] ?? 'HEAD'];
+$mode = null;
+$refs = [];
+foreach (array_slice($argv, 1) as $arg) {
+    if ($mode === null && str_starts_with($arg, '--jit=')) {
+        $mode = substr($arg, 6);
+    } elseif (!str_starts_with($arg, '-') && count($refs) < 2) {
+        $refs[] = $arg;
+    } else {
+        $mode = 'invalid';
+        break;
+    }
+}
+$mode ??= 'tracing';
+if (!in_array($mode, ['disable', 'function', 'tracing'], true)) {
+    fwrite(STDERR, "Usage: composer benchmark-similarity -- [--jit=disable|function|tracing] [first [second]]\n");
+    exit(1);
+}
+$revisions = [$refs[0] ?? '95b7c08eb8c676bae7af9dc18de61f9115ab0d91', $refs[1] ?? 'HEAD'];
 $tmp = sys_get_temp_dir() . '/minilm-' . bin2hex(random_bytes(12));
 if (!mkdir($tmp, 0700)) {
     exit(1);
@@ -111,7 +137,7 @@ foreach ($revisions as $index => $revision) {
     (new PharData($archive))->extractTo($dir);
 }
 
-printf("PHP %s | %s %s | tracing JIT 128M | 10 uncached pairs | ms\n", PHP_VERSION, PHP_OS_FAMILY, php_uname('m'));
+printf("PHP %s | %s %s | opcache.jit=$mode | 10 uncached pairs | ms\n", PHP_VERSION, PHP_OS_FAMILY, php_uname('m'));
 foreach ($revisions as $index => $revision) {
     printf("\n%s\nRun %8s", $revision, 'Load');
     for ($i = 1; $i <= 10; ++$i) {
@@ -120,7 +146,7 @@ foreach ($revisions as $index => $revision) {
     echo "  All pairs\n";
     $samples = [];
     for ($round = 1; $round <= RUNS; ++$round) {
-        $sample = run($tmp . '/' . $index . '/src');
+        $sample = run($tmp . '/' . $index . '/src', $mode);
         $reference ??= $sample['scores'];
         foreach ($sample['scores'] as $i => $score) {
             if (!is_finite($score) || abs($reference[$i] - $score) > 1e-6) {

@@ -186,12 +186,22 @@ PHP's Phar extension to export both source snapshots to a temporary directory
 and removes it on exit. Uncommitted source changes are excluded.
 
 Both versions use the current checkout's weights and Composer's PHP binary.
-The runner checks that tracing JIT is active and compares all 10 scores
-within 0.000001. The runner completes seven fresh PHP processes for the first
+CLI OPcache stays enabled in all modes. Tracing JIT is the default.
+To choose a mode, use one of these commands:
+
+```bash
+composer benchmark-similarity -- --jit=disable
+composer benchmark-similarity -- --jit=function
+composer benchmark-similarity -- --jit=tracing
+```
+
+You can append two revisions after the option. Each worker verifies the
+requested mode before timing 10 calls to `Similarity::compare()`. The runner
+checks all scores against the first run within 0.000001. The runner completes seven fresh PHP processes for the first
 revision before starting seven for the second. It prints each pair's timing
 and reports the median, minimum and maximum for model loading and the
 10-pair total in milliseconds. To check for order effects, repeat with the
-revisions reversed. The pair timings include first-call JIT compilation but exclude
+revisions reversed. Pair timings include any first-call JIT compilation but exclude
 model loading.
 The 10 fixed pairs use 20 distinct everyday questions and statements of
 varying lengths, including paraphrases and unrelated topics. This measures
