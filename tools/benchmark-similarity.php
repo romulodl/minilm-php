@@ -25,11 +25,25 @@ function measure(string $src): array
     $load = (hrtime(true) - $start) / 1e6;
     $similarity = new Similarity(new Embeddings($model));
 
-    // Keep the original short-input workload: 20 distinct texts, no cache hits.
-    $pairs = [];
-    for ($i = 0; $i < 10; ++$i) {
-        $pairs[] = ["A man eats pasta $i", "A boy eats rice $i"];
-    }
+    // Fixed pairs with varied lengths and meanings. Each text appears only once.
+    $pairs = [
+        ['Where is my order?', 'How can I track my package?'],
+        ['I forgot my password.', 'How do I reset my password?'],
+        ['Is parking free?', 'How much does breakfast cost?'],
+        ['The train was delayed by heavy snow.', 'A snowstorm disrupted rail service this morning.'],
+        ['Can I bring my dog on the bus?', 'Are pets allowed on public transport?'],
+        ['I want to cancel my subscription.', 'How do I renew my membership for another year?'],
+        ['My laptop shuts down when I unplug it.', 'The battery only lasts a few minutes after a full charge.'],
+        ['The pharmacy closes at six on weekdays.', 'The library stays open until nine on Thursdays.'],
+        [
+            'I was charged twice for the same order, but I only received one confirmation email.',
+            'How do I get a refund for a duplicate payment?',
+        ],
+        [
+            'Our flight lands after midnight. Will someone be at the front desk when we arrive?',
+            'Do I need to let the hotel know in advance if I plan to check in late?',
+        ],
+    ];
     $scores = [];
     $start = hrtime(true);
     foreach ($pairs as [$a, $b]) {
