@@ -173,7 +173,30 @@ composer test               # test suite (with JIT)
 composer accuracy           # accuracy + performance report
 composer encode -- "text"   # inspect tokens, hidden states and embedding
 composer benchmark          # time each tensor operation
+composer benchmark-similarity # time 10 uncached similarity comparisons
 ```
+
+### Compare similarity performance
+
+After converting the model weights, run both versions on the same machine.
+For this PR, use its base commit as a separate checkout:
+
+```bash
+git worktree add --detach ../minilm-base 95b7c08
+composer benchmark-similarity -- ../minilm-base
+git worktree remove ../minilm-base
+```
+
+Both versions use the current checkout's weights and Composer's PHP binary.
+The runner checks that tracing JIT is active and compares all 10 scores
+within 0.000001. Each version runs in three fresh PHP processes. The median
+comparison time includes first-call JIT compilation but excludes model loading.
+The 20 short texts differ by sentence and numeric suffix. This measures
+uncached short inputs, not repeated cache hits or long documents.
+
+Share the full output, CPU model and both Git revisions. To select a specific
+PHP binary, run `php tools/benchmark-similarity.php ../minilm-base` with
+the desired executable instead of Composer.
 
 Optional reference data (development only, needs Python once):
 

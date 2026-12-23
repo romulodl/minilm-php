@@ -54,6 +54,7 @@
         "download-model": "php tools/download-model.php",
         "convert-weights": "php tools/convert-weights.php",
         "tokenizer-fixtures": "python3 tools/generate-tokenizer-fixtures.py",
+        "benchmark-similarity": "@php tools/benchmark-similarity.php",
         "benchmark": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/benchmark-tensor.php",
         "encode": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/encode.php",
         "accuracy": "php -d memory_limit=1G -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=128M tools/accuracy-report.php",
